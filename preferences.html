@@ -86,6 +86,20 @@ input:focus,textarea:focus{outline:2px solid #7ddecf;border-color:var(--teal)}
 #fallback{margin-top:14px}
 #fallback textarea{min-height:220px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
 @media(max-width:700px){.fields{grid-template-columns:1fr}.nav nav .quiet{display:none}}
+
+.steppill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:750;background:var(--navy);color:#fff;margin-bottom:14px}
+.planbanner{border:1px solid #cfe3de;background:var(--teal2);border-radius:14px;padding:14px 18px;margin:0 0 18px;max-width:860px}
+.planbanner b{color:var(--navy)}
+.planbanner .pb-name{font-weight:750;color:var(--navy);font-size:17px}
+.planbanner .pb-detail{color:#0c5c52;font-weight:650}
+.donebox{border:1px solid #9fd6b8;background:#eaf8f0;border-radius:16px;padding:20px 22px;margin:0 0 22px;max-width:860px}
+.donebox h2{font-size:22px;color:#0c5c52;margin:0 0 6px}
+.donebox p{margin:4px 0;color:#1f3b33}
+.redirectbox{border:1px solid #cfe3de;background:var(--teal2);border-radius:14px;padding:16px 18px;margin-top:16px}
+.redirectbox p{margin:0 0 8px;color:#0c5c52;font-weight:650}
+select{display:block;width:100%;margin-top:6px;border:1px solid #cfd9e3;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn[disabled]{opacity:.65;cursor:default}
 </style>
 </head>
 <body>
@@ -93,32 +107,56 @@ input:focus,textarea:focus{outline:2px solid #7ddecf;border-color:var(--teal)}
   <div class="wrap nav">
     <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7ddecf" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" stroke="#7ddecf" stroke-width="1.6"/><path d="M12 12 L19 6" stroke="#fff" stroke-width="1.6"/></svg></span>Janitorial Radar</a>
     <nav>
-      <a class="quiet" href="index.html#samples">Sample leads</a>
-      <a class="quiet" href="index.html#plan">Plan</a>
+      <a class="quiet" href="index.html#how">How it works</a>
+      <a class="quiet" href="index.html#pricing">Pricing</a>
       <a class="quiet" href="index.html#faq">FAQ</a>
-      <a class="btn small" href="index.html#plan">Start your 30-day free trial</a>
+      <a class="btn small" href="index.html#pricing">See plans</a>
     </nav>
   </div>
 </header>
 
 <section class="hero" style="padding:44px 0 20px">
   <div class="wrap">
-    <div class="kicker"><span class="badge">Takes about 60 seconds</span><span class="badge navy">Whole team included</span></div>
-    <h1 style="font-size:38px">Subscriber preferences</h1>
-    <p class="lead">Tell us your territory and the commercial cleaning work you want. We use this to tailor your weekly digest to your exact verticals. You can update it anytime by sending it again.</p>
+    <div id="doneBox" class="donebox" hidden>
+      <h2>You're all set!</h2>
+      <p>Your subscription is active and your lead preferences are saved. Your first leads are on the way.</p>
+      <p>Need to change anything? Update your preferences anytime below, or email <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a>.</p>
+    </div>
+    <div id="stepPill" class="steppill" hidden>Step 1 of 2 &middot; Set up your lead preferences</div>
+    <div class="kicker" id="kickerRow"><span class="badge">Takes about 60 seconds</span><span class="badge navy">Whole team included</span></div>
+    <h1 style="font-size:38px" id="pageTitle">Update your lead preferences</h1>
+    <p class="lead" id="pageLead">Tell us your territory, the building types you clean, and the services you offer. We use this to tailor your leads. You can update it anytime by sending it again.</p>
+    <div id="planBanner" class="planbanner" hidden>
+      <div class="pb-name" id="planName"></div>
+      <div class="pb-detail" id="planDetail"></div>
+      <div class="note">Next: Step 2 of 2 is secure checkout with Stripe. Your introductory discount is applied automatically.</div>
+    </div>
   </div>
 </section>
 
 <section style="padding-top:8px">
   <div class="wrap">
     <form id="prefs" class="form" novalidate>
+      <fieldset id="planField" hidden>
+        <legend>Your plan <span class="note" style="font-weight:500">(optional)</span></legend>
+        <label class="f">Which plan are you on?
+          <select id="planSelect" name="plan">
+            <option value="">Choose one (optional)</option>
+            <option value="Single City">Single City</option>
+            <option value="Single City Pro">Single City Pro</option>
+            <option value="Statewide">Statewide</option>
+            <option value="Multi-State / Enterprise">Multi-State / Enterprise</option>
+          </select>
+        </label>
+      </fieldset>
+
       <fieldset>
         <legend>1. Your company</legend>
         <div class="fields">
           <label class="f">Company name
             <input type="text" id="company" name="company" autocomplete="organization" required>
           </label>
-          <label class="f">Primary contact email
+          <label class="f">Primary contact email <span class="opt" id="emailHint">(use the email you subscribe with)</span>
             <input type="email" id="email" name="email" autocomplete="email" required>
           </label>
           <label class="f full">Additional team emails <span class="opt">(optional, separated by commas; everyone at your company is included)</span>
@@ -128,53 +166,72 @@ input:focus,textarea:focus{outline:2px solid #7ddecf;border-color:var(--teal)}
       </fieldset>
 
       <fieldset>
-        <legend>2. Target city(s) or state</legend>
+        <legend>2. Target city or state</legend>
         <p class="note" style="margin:4px 0 0">Check every city on your plan. Statewide subscribers can check their state.</p>
         <div class="radios">
-        <label><input type="checkbox" name="city" value="Austin"> Austin</label>
-        <label><input type="checkbox" name="city" value="Seattle"> Seattle</label>
-        <label><input type="checkbox" name="city" value="Denver"> Denver</label>
-        <label><input type="checkbox" name="city" value="Miami"> Miami</label>
-        <label><input type="checkbox" name="city" value="Orlando"> Orlando</label>
+        <label><input type="checkbox" name="city" value="Austin, TX"> Austin, TX</label>
+        <label><input type="checkbox" name="city" value="Seattle, WA"> Seattle, WA</label>
+        <label><input type="checkbox" name="city" value="Denver, CO"> Denver, CO</label>
+        <label><input type="checkbox" name="city" value="Miami / Miami-Dade, FL"> Miami / Miami-Dade, FL</label>
+        <label><input type="checkbox" name="city" value="Orlando, FL"> Orlando, FL</label>
         <label><input type="checkbox" name="city" value="Statewide (Texas)"> Statewide (Texas)</label>
         <label><input type="checkbox" name="city" value="Statewide (Florida)"> Statewide (Florida)</label>
+        <label><input type="checkbox" name="city" value="Statewide (Colorado)"> Statewide (Colorado)</label>
+        <label><input type="checkbox" name="city" value="Statewide (Washington)"> Statewide (Washington)</label>
+        <label><input type="checkbox" name="city" value="Other / Multi-State"> Other / Multi-State</label>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>3. Commercial cleaning verticals</legend>
+        <legend>3. Building types you clean</legend>
         <p class="note" style="margin:4px 0 0">Check all that apply.</p>
         <div class="checks">
-          <label><input type="checkbox" name="vertical" value="Office &amp; Corporate"> Office &amp; Corporate</label>
-          <label><input type="checkbox" name="vertical" value="Medical / Dental / Healthcare"> Medical / Dental / Healthcare</label>
-          <label><input type="checkbox" name="vertical" value="Retail &amp; Showrooms"> Retail &amp; Showrooms</label>
-          <label><input type="checkbox" name="vertical" value="Restaurants &amp; Food Service"> Restaurants &amp; Food Service</label>
-          <label><input type="checkbox" name="vertical" value="Industrial / Warehouse / Logistics"> Industrial / Warehouse / Logistics</label>
-          <label><input type="checkbox" name="vertical" value="Fitness &amp; Wellness"> Fitness &amp; Wellness</label>
-          <label><input type="checkbox" name="vertical" value="Schools / Childcare / Daycare"> Schools / Childcare / Daycare</label>
-          <label><input type="checkbox" name="vertical" value="Religious &amp; Community Facilities"> Religious &amp; Community Facilities</label>
-          <label><input type="checkbox" name="vertical" value="Post-Construction / Tenant Improvement Final Clean"> Post-Construction / Tenant Improvement Final Clean</label>
-          <label><input type="checkbox" name="vertical" value="Multi-Family Common Areas / HOA"> Multi-Family Common Areas / HOA</label>
+          <label><input type="checkbox" name="building" value="Office &amp; Corporate"> Office &amp; Corporate</label>
+          <label><input type="checkbox" name="building" value="Medical / Dental / Healthcare"> Medical / Dental / Healthcare</label>
+          <label><input type="checkbox" name="building" value="Retail &amp; Showrooms"> Retail &amp; Showrooms</label>
+          <label><input type="checkbox" name="building" value="Restaurants &amp; Food Service"> Restaurants &amp; Food Service</label>
+          <label><input type="checkbox" name="building" value="Industrial / Warehouse / Logistics"> Industrial / Warehouse / Logistics</label>
+          <label><input type="checkbox" name="building" value="Fitness &amp; Wellness"> Fitness &amp; Wellness</label>
+          <label><input type="checkbox" name="building" value="Schools / Childcare / Daycare"> Schools / Childcare / Daycare</label>
+          <label><input type="checkbox" name="building" value="Religious &amp; Community Facilities"> Religious &amp; Community Facilities</label>
+          <label><input type="checkbox" name="building" value="Multi-Family Common Areas / HOA"> Multi-Family Common Areas / HOA</label>
         </div>
       </fieldset>
 
       <fieldset>
-        <legend>4. Anything else? <span class="note" style="font-weight:500">(optional)</span></legend>
+        <legend>4. Services you offer</legend>
+        <p class="note" style="margin:4px 0 0">Check all that apply.</p>
+        <div class="checks">
+          <label><input type="checkbox" name="service" value="Routine Recurring Janitorial"> Routine Recurring Janitorial</label>
+          <label><input type="checkbox" name="service" value="Floor Care (VCT, Strip &amp; Wax, Carpet)"> Floor Care (VCT, Strip &amp; Wax, Carpet)</label>
+          <label><input type="checkbox" name="service" value="Commercial Window Cleaning"> Commercial Window Cleaning</label>
+          <label><input type="checkbox" name="service" value="Deep / Medical Sanitation"> Deep / Medical Sanitation</label>
+          <label><input type="checkbox" name="service" value="Post-Construction / Turnover Clean"> Post-Construction / Turnover Clean</label>
+          <label><input type="checkbox" name="service" value="Day Porter Services"> Day Porter Services</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Anything else? <span class="note" style="font-weight:500">(optional)</span></legend>
         <label class="f"><span class="opt">Neighborhoods, building types, or leads you never want to see</span>
           <textarea id="notes" name="notes" rows="3"></textarea>
         </label>
       </fieldset>
 
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
       <div class="actions">
-        <button class="btn" type="submit">Submit Preferences by Email</button>
-        <button class="btn ghost" type="button" id="copy">Copy Preferences</button>
+        <button class="btn" type="submit" id="submitBtn">Save Preferences</button>
       </div>
-      <p class="note" style="margin-top:10px">Submitting opens a pre-filled email to <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a>. If your email app does not open, use Copy Preferences and paste it into an email to support@janitorialradar.com.</p>
+      <p class="note" style="margin-top:10px" id="submitNote">Your preferences are sent straight to our team. Questions? Email <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a>.</p>
       <p id="status" role="status" aria-live="polite"></p>
-      <div id="fallback" hidden>
-        <label class="f">Your preferences
-          <textarea id="fallbackText" readonly></textarea>
-        </label>
+      <div id="redirectBox" class="redirectbox" hidden>
+        <p>Preferences saved! Taking you to secure Stripe checkout...</p>
+        <p class="note">If you are not redirected automatically, <a id="manualLink" href="#">continue to secure checkout</a>.</p>
+      </div>
+      <div id="savedBox" class="redirectbox" hidden>
+        <p>Preferences saved!</p>
+        <p class="note">Thanks. We will tailor your leads to match. You can update them anytime by sending this form again.</p>
       </div>
     </form>
   </div>
@@ -190,63 +247,132 @@ input:focus,textarea:focus{outline:2px solid #7ddecf;border-color:var(--teal)}
 </footer>
 <script>
 (function(){
+  var ENDPOINT = 'https://formsubmit.co/ajax/hello@janitorialradar.com';
+  var PLANS = {
+    'single-city': { name: 'Single City', detail: '$99/mo intro · 30-day free trial', checkout: 'https://buy.stripe.com/aFafZigpre6Y0bG47w2wU00?prefilled_promo_code=INTRO99' },
+    'pro': { name: 'Single City Pro', detail: '$149/mo intro · Same-day alerts + weekly rollup', checkout: 'https://buy.stripe.com/bJeeVe4GJ9QI2jO6fE2wU02?prefilled_promo_code=INTROPRO' },
+    'statewide': { name: 'Statewide', detail: '$299/mo intro · All active cities in one state', checkout: 'https://buy.stripe.com/00wcN62yBbYQ4rW9rQ2wU01?prefilled_promo_code=INTROSTATE' }
+  };
+  var params = new URLSearchParams(window.location.search);
+  var planKey = (params.get('plan') || '').toLowerCase();
+  var plan = PLANS[planKey] || null;
+  var done = params.get('done') === '1';
   var form = document.getElementById('prefs');
   var status = document.getElementById('status');
+  var submitBtn = document.getElementById('submitBtn');
+
+  if (done) {
+    document.getElementById('doneBox').hidden = false;
+    document.getElementById('pageTitle').textContent = 'Update your lead preferences';
+    document.getElementById('planField').hidden = false;
+  } else if (plan) {
+    document.getElementById('stepPill').hidden = false;
+    document.getElementById('planBanner').hidden = false;
+    document.getElementById('planName').textContent = plan.name;
+    document.getElementById('planDetail').textContent = plan.detail;
+    document.getElementById('pageTitle').textContent = 'Set up your lead preferences';
+    document.getElementById('pageLead').textContent = 'Tell us your territory, the building types you clean, and the services you offer. We use this to tailor your leads. Then continue to secure checkout.';
+    document.getElementById('emailHint').textContent = '(this email will be filled in at checkout)';
+    submitBtn.textContent = 'Continue to Checkout \u2192';
+    document.getElementById('submitNote').textContent = 'Step 2 of 2 is secure checkout with Stripe. Questions? Email support@janitorialradar.com.';
+    document.title = 'Step 1 of 2: Set Up Your Preferences | Janitorial Radar';
+  } else {
+    document.getElementById('planField').hidden = false;
+  }
+
   function checked(name){
     return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function(i){ return i.value; });
   }
   function val(id){ return document.getElementById(id).value.trim(); }
   function setStatus(msg, err){ status.textContent = msg; status.className = err ? 'err' : ''; }
+
   function collect(){
     var company = val('company'), email = val('email');
-    var cities = checked('city'), verticals = checked('vertical');
+    var cities = checked('city'), buildings = checked('building'), services = checked('service');
     var problems = [];
-    if (!company) problems.push('company name');
-    if (!email || email.indexOf('@') < 1) problems.push('a valid primary contact email');
+    if (!company) problems.push('your company name');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push('a valid primary contact email');
     if (!cities.length) problems.push('at least one city or state');
-    if (!verticals.length) problems.push('at least one vertical');
+    if (!buildings.length) problems.push('at least one building type');
+    if (!services.length) problems.push('at least one service');
     if (problems.length){ setStatus('Please add ' + problems.join(', ') + '.', true); return null; }
-    var lines = [
-      'Janitorial Radar subscriber preferences',
-      '',
-      'Company name: ' + company,
-      'Primary contact email: ' + email,
-      'Additional team emails: ' + (val('team') || 'None'),
-      'Target city(s) / state: ' + cities.join(', '),
-      'Verticals:',
-    ];
-    verticals.forEach(function(v){ lines.push('- ' + v); });
-    lines.push('Notes: ' + (val('notes') || 'None'));
-    return { company: company, text: lines.join('\n') };
+    var planLabel = plan ? plan.name : (val('planSelect') || 'Not specified');
+    return {
+      company: company,
+      email: email,
+      payload: {
+        _subject: (plan ? 'Janitorial Radar New Subscriber Setup (' + plan.name + ') - ' : 'Janitorial Radar Preferences Update - ') + company,
+        _template: 'table',
+        _captcha: 'false',
+        'Submission type': plan ? 'Step 1 of 2 onboarding (before checkout)' : (done ? 'Preferences update (after checkout)' : 'Preferences update (returning customer)'),
+        'Plan': planLabel,
+        'Company name': company,
+        'Primary contact email': email,
+        'Additional team emails': val('team') || 'None',
+        'Target city or state': cities.join(', '),
+        'Building types': buildings.join(', '),
+        'Services offered': services.join(', '),
+        'Notes': val('notes') || 'None'
+      }
+    };
   }
+
+  function send(payload){
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+    return fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error('bad status');
+      return res.json().catch(function(){ return {}; });
+    }).then(function(data){
+      if (data && (data.success === 'false' || data.success === false)) throw new Error('not accepted');
+      return true;
+    }, function(err){ if (timer) clearTimeout(timer); throw err; });
+  }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var data = collect();
     if (!data) return;
-    var subject = 'Janitorial Radar Preferences - ' + data.company;
-    window.location.href = 'mailto:support@janitorialradar.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(data.text);
-    setStatus('Opening your email app. If nothing opens, click Copy Preferences and email it to support@janitorialradar.com.', false);
-  });
-  document.getElementById('copy').addEventListener('click', function(){
-    var data = collect();
-    if (!data) return;
-    var box = document.getElementById('fallback');
-    var ta = document.getElementById('fallbackText');
-    box.hidden = false;
-    ta.value = data.text;
-    function fallbackCopy(){
-      ta.focus(); ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-      setStatus(ok ? 'Copied. Paste it into an email to support@janitorialradar.com.' : 'Select the text below and copy it, then email it to support@janitorialradar.com.', !ok);
+    if (val('honey')) return;
+    var label = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Saving...';
+    setStatus('');
+    document.getElementById('savedBox').hidden = true;
+
+    if (plan) {
+      var url = plan.checkout + '&prefilled_email=' + encodeURIComponent(data.email);
+      var box = document.getElementById('redirectBox');
+      var link = document.getElementById('manualLink');
+      link.href = url;
+      send(data.payload).catch(function(){ return false; }).then(function(){
+        box.hidden = false;
+        submitBtn.textContent = 'Redirecting...';
+        setTimeout(function(){ window.location.href = url; }, 900);
+      });
+      return;
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(data.text).then(function(){
-        setStatus('Copied. Paste it into an email to support@janitorialradar.com.', false);
-      }, fallbackCopy);
-    } else { fallbackCopy(); }
+
+    send(data.payload).then(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = label;
+      document.getElementById('savedBox').hidden = false;
+      setStatus('');
+    }).catch(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = label;
+      status.innerHTML = 'Sorry, that did not go through. Please email us at <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a> and we will take care of it.';
+      status.className = 'err';
+    });
   });
 })();
 </script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c76d0a1be7124dd98fb2c907df71b2f1"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
