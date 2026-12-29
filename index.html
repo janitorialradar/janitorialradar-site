@@ -234,6 +234,7 @@
   button.linkbtn:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
   .bar button.linkbtn{color:#6EE7B7}
   .modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(15,37,55,.58);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+  [hidden]{display:none!important}
   .modal-overlay[hidden]{display:none}
   .modal{position:relative;width:100%;max-width:480px;max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:22px;padding:32px 30px 28px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);animation:modalIn .18s ease-out}
   @keyframes modalIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -434,7 +435,7 @@
           </div>
           <div class="lp-row">
             <dt>Fit &amp; Services</dt>
-            <dd>Medical Clinic · Routine Janitorial + Deep Sanitation<small>Also a fit for post-construction cleaning before the practice opens</small></dd>
+            <dd>Medical Clinic · Routine Janitorial + Deep Sanitation<small>Right timing for recurring nightly medical and office cleaning plus deep sanitation as the practice moves in</small></dd>
           </div>
           <div class="lp-row">
             <dt>Best Contact to Reach First</dt>
@@ -537,7 +538,7 @@
           <div class="price"><span class="was">$499</span><span class="now">$299</span><span class="per">/ month</span></div>
           <p class="note">Locked 12 Months · Billed from signup</p>
           <ul>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>All active cities in one state</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>All active cities in one state, plus priority rollout as new cities launch</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Outreach scripts and walkthrough checklists</li>
@@ -661,7 +662,8 @@
           { name: 'Name', label: 'Name', type: 'text', required: true, autocomplete: 'name' },
           { name: 'Work Email', label: 'Work Email', type: 'email', required: true, autocomplete: 'email' },
           { name: 'City / County', label: 'City / County', type: 'select', required: true, options: ['Austin', 'Seattle', 'Denver', 'Miami / Miami-Dade', 'Orlando', 'Other'] },
-          { name: 'Other City / County', label: 'Which city or county?', type: 'text', required: false, placeholder: 'Dallas, TX', otherFor: 'City / County' }
+          { name: 'Other City / County', label: 'Which city or county?', type: 'text', required: false, placeholder: 'Dallas, TX', otherFor: 'City / County' },
+          { name: 'What You Clean', label: 'What do you clean?', type: 'text', required: false, placeholder: 'Medical clinics, nightly offices, floor care...' }
         ]
       },
       quote: {
