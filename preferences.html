@@ -251,7 +251,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
 </footer>
 <script>
 (function(){
-  var ENDPOINT = 'https://formsubmit.co/ajax/hello@janitorialradar.com';
+  var ENDPOINT = 'https://api.web3forms.com/submit';
   var PLANS = {
     'single-city': { name: 'Single City', detail: '$99/mo intro · 30-day free trial', checkout: 'https://buy.stripe.com/aFafZigpre6Y0bG47w2wU00?prefilled_promo_code=INTRO99' },
     'pro': { name: 'Single City Pro', detail: '$149/mo intro · Same-day alerts + weekly rollup', checkout: 'https://buy.stripe.com/bJeeVe4GJ9QI2jO6fE2wU02?prefilled_promo_code=INTROPRO' },
@@ -305,9 +305,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
       company: company,
       email: email,
       payload: {
-        _subject: (plan ? 'Janitorial Radar New Subscriber Setup (' + plan.name + ') - ' : 'Janitorial Radar Preferences Update - ') + company,
-        _template: 'table',
-        _captcha: 'false',
+        access_key: '53c968c4-b8a3-48b3-9d21-065ea2af0cf1',
+        from_name: 'Janitorial Radar Website',
+        subject: (plan ? 'Janitorial Radar New Subscriber Setup (' + plan.name + ') - ' : 'Janitorial Radar Preferences Update - ') + company,
         'Submission type': plan ? 'Step 1 of 2 onboarding (before checkout)' : (done ? 'Preferences update (after checkout)' : 'Preferences update (returning customer)'),
         'Plan': planLabel,
         'Company name': company,
@@ -332,12 +332,11 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
       signal: ctrl ? ctrl.signal : undefined
     }).then(function(res){
       if (timer) clearTimeout(timer);
-      if (!res.ok) throw new Error('bad status');
-      return res.json().catch(function(){ return {}; });
-    }).then(function(data){
-      if (data && (data.success === 'false' || data.success === false)) throw new Error('not accepted');
-      return true;
-    }, function(err){ if (timer) clearTimeout(timer); throw err; });
+      return res.json().catch(function(){ return null; }).then(function(data){
+        if (res.ok && data && data.success) return true;
+        throw new Error('not accepted');
+      });
+    }).catch(function(err){ if (timer) clearTimeout(timer); throw err; });
   }
 
   form.addEventListener('submit', function(e){

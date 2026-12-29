@@ -679,7 +679,7 @@
         ]
       }
     };
-    var ENDPOINT = 'https://formsubmit.co/ajax/hello@janitorialradar.com';
+    var ENDPOINT = 'https://api.web3forms.com/submit';
     var overlay = document.getElementById('modalOverlay');
     var modal = overlay.querySelector('.modal');
     var body = document.getElementById('modalBody');
@@ -755,7 +755,12 @@
       e.preventDefault();
       var form = e.target;
       var controls = Array.prototype.slice.call(form.querySelectorAll('[data-name]'));
-      var payload = { _subject: current.subject, _captcha: 'false', _template: 'table', _honey: form.querySelector('[name="_honey"]').value };
+      if (form.querySelector('[name="_honey"]').value) return;
+      var payload = {
+        access_key: '53c968c4-b8a3-48b3-9d21-065ea2af0cf1',
+        from_name: 'Janitorial Radar Website',
+        subject: current.subject
+      };
       var missing = null;
       controls.forEach(function(c){
         var wrap = c.closest('.mfield');
@@ -779,11 +784,13 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       }).then(function(res){
-        if (!res.ok) throw new Error('bad status');
-        return res.json().catch(function(){ return {}; });
-      }).then(function(data){
-        if (data && (data.success === 'false' || data.success === false)) throw new Error('not accepted');
-        showSuccess();
+        return res.json().catch(function(){ return null; }).then(function(data){
+          if (res.ok && data && data.success) {
+            showSuccess();
+          } else {
+            throw new Error('not accepted');
+          }
+        });
       }).catch(function(){
         btn.disabled = false;
         btn.textContent = label;
