@@ -1,423 +1,490 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Janitorial Radar | Weekly commercial cleaning leads</title>
+<title>Janitorial Radar | Commercial cleaning opportunities, every week</title>
+<meta name="description" content="Expiring contracts, government RFPs, new buildings, ownership changes, and tenant build-outs — vetted and delivered to your commercial cleaning team every week. First month free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#102033;--muted:#5c6b7a;--line:#e4eaf0;--bg:#f6f8fb;--card:#fff;--navy:#0c2340;--teal:#0f7a6c;--teal2:#e7f5f2;--amber:#b86e00;--gold:#fff6e8}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
-a{color:var(--teal)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.02em;color:var(--navy);text-decoration:none;font-size:18px}
-.mark{width:32px;height:32px;border-radius:9px;background:var(--navy);display:grid;place-items:center}
-.nav a.quiet{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
-.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer}
-.btn.small{padding:9px 14px;font-size:14px}
-.hero{background:linear-gradient(180deg,#f4f8fb 0%,#fff 100%);padding:64px 0 36px}
-.kicker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfe3de;background:var(--teal2);color:#0c5c52;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:650}
-.badge.navy{background:#eef3f8;border-color:#d5e0ea;color:var(--navy)}
-h1{font-size:46px;line-height:1.08;letter-spacing:-.035em;margin:0 0 16px;color:var(--navy);max-width:860px}
-.lead{font-size:19px;color:#3d4d5c;max-width:740px;margin:0 0 24px}
-.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.note{color:var(--muted);font-size:14px}
-section{padding:56px 0}
-h2{font-size:30px;letter-spacing:-.03em;margin:0 0 8px;color:var(--navy)}
-.sub{color:var(--muted);margin:0 0 22px;max-width:720px}
-.tabs{display:flex;gap:8px;margin-bottom:16px}
-.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;color:var(--navy)}
-.tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.grid[hidden]{display:none}
-.card{border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;background:#fff;box-shadow:0 1px 0 rgba(16,32,51,.02)}
-.cardtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.score{background:var(--navy);color:#fff;border-radius:8px;padding:4px 8px;font-weight:750;font-size:13px;white-space:nowrap}
-.signal{font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
-.card h3{margin:6px 0 8px;font-size:18px;letter-spacing:-.02em}
-.meta{margin:0;padding:0;list-style:none;color:#334454;font-size:14px}
-.meta li{margin:3px 0}
-.meta b{color:var(--navy)}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.plan{background:var(--navy);color:#fff;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:8px}
-.plan.state{background:#12324f}
-.plan .badge{align-self:flex-start}
-@media (max-width:800px){.plans,.grid,.checks{grid-template-columns:1fr}.plan{padding:22px}}
-.plan h2,.plan p{color:#fff}
-.price{font-size:42px;font-weight:780;letter-spacing:-.04em;margin:8px 0}
-.price span{font-size:16px;font-weight:600;color:#c9d6e4}
-.plan ul{margin:12px 0 0;padding:0;list-style:none}
-.plan li{padding:8px 0;border-top:1px solid rgba(255,255,255,.12);color:#e7eef6}
-.plan li:before{content:"✓ ";color:#7ddecf;font-weight:800}
-.picker{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 16px;margin-top:12px}
-.checks label{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
-.attest{border:1px solid #f0d7b0;background:var(--gold);border-radius:16px;padding:20px}
-.attest ol{margin:8px 0 12px;padding-left:20px}
-.faq details{border-bottom:1px solid var(--line);padding:12px 0}
-.faq summary{cursor:pointer;font-weight:700;color:var(--navy)}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
-.previewbar{background:#102033;color:#d7e2ee;font-size:13px;text-align:center;padding:7px 12px}
-@media(max-width:800px){h1{font-size:34px}.grid,.plan,.checks{grid-template-columns:1fr}}
+  :root{
+    --linen:#F5F2EB; --linen-2:#EFEBE2; --white:#FFFFFF;
+    --navy:#0F2537; --navy-2:#1E3A50; --body:#45596B; --muted:#647789;
+    --line:#E4DDD0; --hair:#E7E2D8;
+    --green:#059669; --green-dark:#047857; --green-soft:#ECFDF5; --green-line:#A7F3D0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--linen);color:var(--navy);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{width:min(1140px,calc(100% - 64px));margin:0 auto}
+
+  /* Header sits on the linen hero */
+  header{position:relative;z-index:2;background:transparent;border-bottom:1px solid rgba(15,37,55,.07)}
+  .nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:18px;letter-spacing:-.015em;text-decoration:none;color:var(--navy);white-space:nowrap}
+  .mark{width:32px;height:32px;border-radius:50%;background:var(--navy);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(15,37,55,.05)}
+  .mark svg{width:19px;height:19px}
+  .navlinks{display:flex;align-items:center;gap:28px}
+  .navlinks a{font-size:15px;font-weight:500;color:var(--navy-2);text-decoration:none}
+  .navlinks a:hover{color:var(--navy)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-weight:600;text-decoration:none;transition:background .15s,transform .15s;white-space:nowrap}
+  .btn-sm{height:42px;padding:0 18px;font-size:14.5px}
+  .btn-lg{height:54px;padding:0 28px;font-size:16.5px}
+  .btn-green{background:var(--green);color:#fff;box-shadow:0 1px 2px rgba(5,150,105,.3),0 12px 24px -12px rgba(5,150,105,.7),inset 0 1px 0 rgba(255,255,255,.18)}
+  .btn-green:hover{background:var(--green-dark)}
+  .navlinks a.btn-green{color:#fff}
+  .btn-slate{background:#fff;color:var(--navy);border:1.5px solid #CBD5E1}
+  .btn-slate:hover{background:#F8FAFC}
+
+  /* ---------- Hero: warm linen + dot grid + ambient wash ---------- */
+  .hero-band{
+    position:relative;overflow:hidden;background-color:var(--linen);
+    background-image:
+      radial-gradient(rgba(15,37,55,.075) 1px, transparent 1.3px);
+    background-size:22px 22px;
+    background-position:0 0;
+  }
+  .hero-band::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(560px 420px at 76% 46%, rgba(5,150,105,.13), rgba(5,150,105,0) 70%),
+      radial-gradient(700px 520px at 88% 10%, rgba(15,37,55,.07), rgba(15,37,55,0) 70%),
+      radial-gradient(520px 380px at 4% 100%, rgba(180,150,100,.10), rgba(180,150,100,0) 70%);
+  }
+  .hero-band::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:120px;pointer-events:none;
+    background:linear-gradient(to bottom, rgba(245,242,235,0), rgba(245,242,235,.0));
+  }
+  .hero{position:relative;z-index:1;padding:84px 0 92px}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:60px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green-dark);background:rgba(255,255,255,.75);border:1px solid var(--green-line);padding:6px 12px;border-radius:999px;box-shadow:0 1px 2px rgba(15,37,55,.04)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:none}
+  h1{font-size:54px;line-height:1.06;letter-spacing:-.032em;margin:22px 0 18px;font-weight:700;color:var(--navy)}
+  .sub{font-size:19px;line-height:1.6;color:var(--body);margin:0 0 30px;max-width:500px}
+  .cta-row{display:flex;align-items:center;gap:14px}
+  .trust{margin:18px 0 0;font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+  .trust span{display:inline-flex;align-items:center;gap:6px}
+  .trust svg{width:14px;height:14px;color:var(--green)}
+  .trust i{font-style:normal;color:#B8AE9C}
+
+  .digest-wrap{display:grid;gap:14px;justify-items:center;position:relative}
+  .tabs{display:inline-flex;gap:4px;padding:5px;background:rgba(255,255,255,.7);border:1px solid rgba(15,37,55,.08);border-radius:999px;max-width:100%;box-shadow:0 1px 2px rgba(15,37,55,.04);backdrop-filter:blur(4px)}
+  .tab{appearance:none;border:0;background:transparent;font:inherit;font-weight:600;font-size:15px;color:var(--navy-2);padding:8px 17px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+  .tab:hover{color:var(--navy);background:rgba(255,255,255,.9)}
+  .tab[aria-selected="true"]{background:var(--navy);color:#fff;box-shadow:0 2px 6px rgba(15,37,55,.25)}
+  .tab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .digest{
+    width:100%;background:var(--white);border:1px solid rgba(15,37,55,.09);border-radius:22px;overflow:hidden;
+    box-shadow:0 1px 1px rgba(15,37,55,.04),0 4px 10px -4px rgba(15,37,55,.08),0 18px 36px -18px rgba(15,37,55,.18),0 44px 80px -40px rgba(15,37,55,.30);
+  }
+  .panel[hidden]{display:none}
+  .digest-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;border-bottom:1px solid var(--hair);background:linear-gradient(#FFFFFF,#FCFBF8)}
+  .digest-title{font-weight:600;font-size:15.5px;color:var(--navy)}
+  .live{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--green-dark);background:var(--green-soft);border:1px solid #D1FAE5;padding:4px 10px 4px 9px;border-radius:999px;white-space:nowrap}
+  .live .pulse{position:relative;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(5,150,105,.18)}
+  .lead{padding:18px 24px;border-bottom:1px solid #F1ECE3;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
+  .lead h3{margin:0 0 4px;font-size:16.5px;font-weight:600;letter-spacing:-.01em;color:var(--navy)}
+  .lead p{margin:0;font-size:14.5px;color:var(--body)}
+  .tag{font-size:12px;font-weight:600;color:var(--green-dark);background:var(--green-soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .tag.blue{color:#1D4ED8;background:#EFF6FF}
+  .tag.amber{color:#B45309;background:#FEF3C7}
+  .tag.purple{color:#6D28D9;background:#F3E8FF}
+  .digest-foot{padding:14px 24px;background:#FCFBF8;border-top:1px solid var(--hair);font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+
+  /* ---------- How it works: crisp white ---------- */
+  section.block{padding:84px 0}
+  .how{background:#fff;border-top:1px solid rgba(15,37,55,.06);border-bottom:1px solid rgba(15,37,55,.06)}
+  .sec-head{text-align:center;margin-bottom:42px}
+  .kicker{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green-dark);margin-bottom:10px}
+  .sec-head h2{font-size:36px;letter-spacing:-.028em;margin:0 0 10px;color:var(--navy);font-weight:700}
+  .sec-head p{margin:0;color:var(--body);font-size:17px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{position:relative;padding:30px 28px 28px;border:1px solid #E8E4DB;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(15,37,55,.04),0 14px 30px -22px rgba(15,37,55,.22)}
+  .icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(#F3FBF7,#E7F7EF);border:1px solid #D5F0E3;color:var(--green-dark);display:grid;place-items:center;margin-bottom:20px}
+  .icon svg{width:26px;height:26px}
+  .step .stepno{position:absolute;top:30px;right:28px;font-size:13px;font-weight:700;color:#B3AA99;letter-spacing:.06em}
+  .step h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+  .step p{margin:0;color:var(--body);font-size:15.5px}
+
+  /* ---------- Pricing: deep navy + blueprint grid ---------- */
+  .pricing{
+    position:relative;background-color:var(--navy);color:#fff;overflow:hidden;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+    background-size:128px 128px,128px 128px,32px 32px,32px 32px;
+  }
+  .pricing::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(700px 420px at 30% 0%, rgba(16,185,129,.16), rgba(16,185,129,0) 70%),radial-gradient(600px 400px at 100% 100%, rgba(56,120,170,.14), rgba(56,120,170,0) 70%)}
+  .pricing .wrap{position:relative;z-index:1}
+  .pricing .kicker{color:#6EE7B7}
+  .pricing .sec-head h2{color:#fff}
+  .pricing .sec-head p{color:#B9C7D4}
+  .plans{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;max-width:920px;margin:0 auto;align-items:stretch}
+  .plan{border-radius:22px;padding:32px 30px 28px;display:flex;flex-direction:column;position:relative}
+  .plan.featured{background:#fff;color:var(--navy);border:1px solid rgba(255,255,255,.6);box-shadow:0 0 0 3px rgba(16,185,129,.55),0 30px 60px -24px rgba(0,0,0,.55);overflow:hidden}
+  .plan.featured::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#059669,#34D399)}
+  .plan.soft{background:#E8EEF4;color:var(--navy);border:1px solid rgba(255,255,255,.35);box-shadow:0 24px 50px -26px rgba(0,0,0,.5)}
+  .plan-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+  .plan-name{font-weight:600;font-size:15px;color:var(--body)}
+  .pill{font-size:12px;font-weight:600;color:var(--green-dark);background:var(--green-soft);border:1px solid #D1FAE5;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .pill.slate{color:#334155;background:#fff;border-color:#D5DEE8}
+  .price{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;color:var(--navy)}
+  .price .was{font-size:20px;color:#94A3B8;text-decoration:line-through}
+  .price .now{font-size:48px;font-weight:700;letter-spacing:-.03em}
+  .price .per{font-size:15px;color:var(--muted)}
+  .plan .note{margin:0 0 20px;font-size:14.5px;font-weight:600;color:var(--green-dark)}
+  .plan.soft .note{color:#334155}
+  .plan ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+  .plan li{font-size:15px;color:var(--navy-2);display:flex;gap:10px;align-items:flex-start}
+  .check{flex:none;width:18px;height:18px;border-radius:50%;background:var(--green-soft);color:var(--green-dark);display:grid;place-items:center;margin-top:3px}
+  .plan.soft .check{background:#fff}
+  .check svg{width:11px;height:11px}
+  .plan .btn{margin-top:auto;width:100%}
+  .bars{max-width:920px;margin:20px auto 0;display:grid;gap:10px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:15px 20px;font-size:14.5px}
+  .bar b{font-weight:600;color:#fff}
+  .bar span{color:#B9C7D4}
+  .bar a{font-weight:600;color:#6EE7B7;text-decoration:none;white-space:nowrap}
+  .bar a:hover{text-decoration:underline}
+
+  /* ---------- FAQ: warm linen ---------- */
+  .faq{background-color:var(--linen);background-image:radial-gradient(rgba(15,37,55,.05) 1px, transparent 1.3px);background-size:22px 22px}
+  .faq .sec-head{margin-bottom:30px}
+  .qs{max-width:780px;margin:0 auto;display:grid;gap:12px}
+  details{background:#fff;border:1px solid #E6DFD3;border-radius:16px;padding:20px 24px;box-shadow:0 1px 2px rgba(15,37,55,.04),0 12px 26px -20px rgba(15,37,55,.22)}
+  summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--navy)}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;background:var(--green-soft);color:var(--green-dark);font-weight:500;font-size:19px;line-height:26px;text-align:center}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:var(--body);font-size:16px;max-width:660px}
+
+  /* ---------- Footer ---------- */
+  footer{background:#0B1D2C;color:#9FB1C1;border-top:1px solid rgba(255,255,255,.08);padding:34px 0 40px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;font-size:14px}
+  .foot a{color:#D5DEE7;text-decoration:none}
+  .foot a:hover{text-decoration:underline}
+  .foot-links{display:flex;gap:18px}
+
+  @media (max-width:900px){
+    .hero-grid,.plans,.steps{grid-template-columns:1fr}
+    .hero{padding:52px 0 64px}
+    h1{font-size:42px}
+    .navlinks a:not(.btn){display:none}
+    .hero-band::before{background:radial-gradient(520px 420px at 70% 70%, rgba(5,150,105,.12), rgba(5,150,105,0) 70%)}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 36px)}
+    .nav{height:68px}
+    .navlinks .btn-sm{padding:0 14px}
+    .digest-wrap{justify-items:stretch}
+    .tabs{display:flex;flex-wrap:wrap;border-radius:20px;justify-content:center;gap:4px}
+    .tab{padding:8px 13px;font-size:14px}
+    .digest-head{flex-direction:column;align-items:flex-start;gap:8px}
+    .lead{grid-template-columns:1fr;padding:16px 18px}
+    .digest-head,.digest-foot{padding-left:18px;padding-right:18px}
+    .tag{justify-self:start}
+    .digest-foot{flex-direction:column;gap:2px}
+    .bar{flex-direction:column;align-items:flex-start;gap:6px}
+    .cta-row .btn{width:100%}
+    h1{font-size:36px}
+    .sub{font-size:17.5px}
+    .sec-head h2{font-size:30px}
+    section.block{padding:64px 0}
+    .plan{padding:28px 22px 24px}
+  }
 </style>
 </head>
 <body>
-<header class="top">
+<header class="hero-band">
   <div class="wrap nav">
-    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7ddecf" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" stroke="#7ddecf" stroke-width="1.6"/><path d="M12 12 L19 6" stroke="#fff" stroke-width="1.6"/></svg></span>Janitorial Radar</a>
-    <nav>
-      <a class="quiet" href="#samples">Sample leads</a>
-      <a class="quiet" href="#plan">Plan</a>
-      <a class="quiet" href="#faq">FAQ</a>
-      <a class="btn small" href="#plan">Start your 30-day free trial</a>
+    <a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12 18 6" stroke-linecap="round"/></svg></span>Janitorial Radar</a>
+    <nav class="navlinks">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-sm btn-green" href="https://buy.stripe.com/aFafZigpre6Y0bG47w2wU00?prefilled_promo_code=FOUNDING10">Start Free Month</a>
     </nav>
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <div class="kicker">
-      <span class="badge">Austin</span>
-      <span class="badge">Seattle</span>
-      <span class="badge">Denver</span>
-      <span class="badge">Miami</span>
-      <span class="badge">Orlando</span>
-      <span class="badge navy">30-day free trial</span>
-    </div>
-    <h1>Weekly commercial move ins, completed buildouts, openings, and local bids in your metro, before competitors call.</h1>
-    <p class="lead">Built by commercial janitorial operators, Janitorial Radar sends commercial cleaning companies a short, checked list of places where something just changed. Each lead shows what happened, when, where, and who is listed, so you can decide who to call.</p>
-    <div class="hero-actions">
-      <a class="btn" href="#plan">Start Your 30-Day Free Trial</a>
-      <span class="note">One company plan. The whole team can use it. No per user logins.</span>
-    </div>
-  </div>
-</section>
-
-<section id="samples">
-  <div class="wrap">
-    <h2>Sample lead preview</h2>
-    <p class="sub">Real public records and announcements from the Dec 29, 2026 sample pack. Four leads per city. Named facilities contacts are shown only when they are published.</p>
-    <div class="tabs" role="tablist">
-      <button class="tab" role="tab" aria-selected="true" data-city="austin">Austin</button>
-      <button class="tab" role="tab" aria-selected="false" data-city="seattle">Seattle</button>
-      <button class="tab" role="tab" aria-selected="false" data-city="denver">Denver</button>
-      <button class="tab" role="tab" aria-selected="false" data-city="miami">Miami</button>
-      <button class="tab" role="tab" aria-selected="false" data-city="orlando">Orlando</button>
-    </div>
-    <div id="austin" class="grid" role="tabpanel">
-      <article class="card">
-        <div class="cardtop"><div class="signal">Completed commercial CO · large office remodel</div><div class="score">Score 95</div></div>
-        <h3>Large office space interior remodel completed</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> CO issued Dec 1, 2026</li>
-          <li><b>Site:</b> 1007 S Congress Ave Bldg 9 Unit 400, Austin, TX 78704</li>
-          <li><b>Scope:</b> Interior remodel of an existing office. Fits recurring office cleaning, day porter, and floor care.</li>
-          <li><b>Contact status:</b> GC S.Watts Group Inc., 512-919-9729. Named facilities contact not found publicly.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Completed commercial CO · new education building</div><div class="score">Score 91</div></div>
-        <h3>New Pre-K building completed</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> CO issued Dec 15, 2026</li>
-          <li><b>Site:</b> 2220 E 2nd St, Austin, TX 78702</li>
-          <li><b>Scope:</b> New Pre-K building. Fits schools and daycares, post construction final clean, and recurring janitorial.</li>
-          <li><b>Contact status:</b> GC Journeyman Construction, 512-247-7000. Named facilities contact not found publicly.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Expiring public contract · watch item</div><div class="score">Score 91</div></div>
-        <h3>City of Austin Citywide Custodial Services contract ends May 31, 2027</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Planned expiration May 31, 2027, about 5 months out. Not an open bid yet.</li>
-          <li><b>Site:</b> Citywide, City of Austin facilities</li>
-          <li><b>Scope:</b> Citywide custodial contract. Fits recurring janitorial for public facilities and day porter.</li>
-          <li><b>Contact status:</b> City buyer Alfonso Drayton, Alfonso.Drayton@austintexas.gov, 512-974-2298.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Completed commercial CO · change of use to medical office</div><div class="score">Score 90</div></div>
-        <h3>Office converted to medical office</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> CO issued Dec 8, 2026</li>
-          <li><b>Site:</b> 1211 E 11th St Unit 202, Austin, TX 78702</li>
-          <li><b>Scope:</b> Suite changed from office to medical office. Fits medical and clinic cleaning.</li>
-          <li><b>Contact status:</b> GC Capital TI Group Inc, 512-762-0560. Named facilities contact not found publicly.</li>
-        </ul>
-      </article>
-    </div>
-    <div id="seattle" class="grid" role="tabpanel" hidden>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Completed commercial TI · office headquarters</div><div class="score">Score 92</div></div>
-        <h3>Office tenant improvements completed for Brinc at West Canal Yards</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Completed Dec 9, 2026</li>
-          <li><b>Site:</b> 1120 W Ewing St, Seattle, WA 98119</li>
-          <li><b>Scope:</b> Office tenant improvements on two levels. Fits recurring office cleaning, post construction final clean, and commercial move in clean.</li>
-          <li><b>Contact status:</b> No contractor listed on the Seattle record. Named decision maker not found publicly.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Completed commercial TI · daycare change of use</div><div class="score">Score 92</div></div>
-        <h3>Daycare learning center tenant improvements approved to occupy</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Approved to occupy Dec 10, 2026</li>
-          <li><b>Site:</b> 3642 33rd Ave S, Seattle, WA 98144</li>
-          <li><b>Scope:</b> Retail space changed to child care for Bright Star Early Learning Center. Fits schools and daycares.</li>
-          <li><b>Contact status:</b> No contractor listed. Named decision maker not found publicly. Call the center and ask for the director.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Completed commercial TI · office and lab building</div><div class="score">Score 92</div></div>
-        <h3>Office and lab suite tenant improvement completed</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Completed Dec 4, 2026</li>
-          <li><b>Site:</b> 1616 Eastlake Ave E Suite 250, Seattle, WA 98102</li>
-          <li><b>Scope:</b> Tenant improvement in an office and laboratory building. Fits recurring office cleaning and lab cleaning.</li>
-          <li><b>Contact status:</b> No contractor listed. Tenant not named. Ask building management for the property manager.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Planned public janitorial procurement</div><div class="score">Score 81</div></div>
-        <h3>SPU Haller Lake Janitorial Services, planned ITB</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Listed In Development, anticipated Q4 2026. Not yet advertised as of Dec 28, 2026.</li>
-          <li><b>Site:</b> Haller Lake, Seattle Public Utilities, Seattle, WA</li>
-          <li><b>Scope:</b> Planned janitorial services bid. Fits recurring janitorial for public facilities.</li>
-          <li><b>Contact status:</b> City purchasing contact listed: krista.diaz@seattle.gov. Contract administrator TBD.</li>
-        </ul>
-      </article>
-    </div>
-      <div id="denver" class="grid" role="tabpanel" hidden>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Finaled commercial permit · tenant finish</div><div class="score">Score 89</div></div>
-        <h3>Commercial tenant finish finaled in DIA</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Finaled Dec 28, 2026</li>
-          <li><b>Site:</b> 8700 Pena Blvd, Denver, CO</li>
-          <li><b>Scope:</b> Commercial tenant finish reached final inspection. Denver publishes no scope text, so this is a site to research. Fits post construction final clean and recurring office cleaning.</li>
-          <li><b>Contact status:</b> Contractor Holder Construction Group LLC. No phone on the Denver record.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Finaled commercial permit · tenant finish</div><div class="score">Score 89</div></div>
-        <h3>Commercial tenant finish finaled downtown</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Finaled Dec 22, 2026</li>
-          <li><b>Site:</b> 650 15th St, Denver, CO</li>
-          <li><b>Scope:</b> Commercial tenant finish reached final inspection. Fits recurring office cleaning, day porter, and floor care.</li>
-          <li><b>Contact status:</b> Contractor Milender White Construction Co. No phone on the Denver record.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Denver janitorial contract watch</div><div class="score">Score 86</div></div>
-        <h3>Denver janitorial services contract with Kleen Tech Services ends Mar 31, 2027</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Contract end Mar 31, 2027. Watch item for rebid or renewal.</li>
-          <li><b>Site:</b> City and County of Denver facilities, Denver, CO</li>
-          <li><b>Scope:</b> City janitorial services contract. Fits recurring janitorial for public facilities.</li>
-          <li><b>Contact status:</b> See the Denver Legistar record. No separate buyer email published on the lead.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Office lease and headquarters move · watch item</div><div class="score">Score 80</div></div>
-        <h3>Cresset leasing 23,000 sq ft at Milwaukee Place</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Reported Dec 16, 2026. Building opens in 2027.</li>
-          <li><b>Site:</b> 242 Milwaukee St, Denver, CO</li>
-          <li><b>Scope:</b> Wealth firm leasing 23,000 sq ft in Cherry Creek. Fits recurring office cleaning and commercial move in cleaning.</li>
-          <li><b>Contact status:</b> No facilities contact published. Ask the building developer or property manager.</li>
-        </ul>
-      </article>
-    </div>
-    <div id="miami" class="grid" role="tabpanel" hidden>
-      <article class="card">
-        <div class="cardtop"><div class="signal">City of Miami temporary completion · professional office</div><div class="score">Score 95</div></div>
-        <h3>Professional office remodel certified</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Temporary completion Dec 28, 2026</li>
-          <li><b>Site:</b> 800 Brickell Ave 1600, Miami, FL</li>
-          <li><b>Scope:</b> Professional office remodeling certified. Fits recurring office cleaning, post construction final clean, and floor care.</li>
-          <li><b>Contact status:</b> Contractor The Mercova Group LLC.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">City of Miami certificate of occupancy · medical or dental</div><div class="score">Score 91</div></div>
-        <h3>Medical or dental office remodel certified</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Certificate of occupancy Dec 22, 2026</li>
-          <li><b>Site:</b> 1641 NW 20th St, Miami, FL</li>
-          <li><b>Scope:</b> Medical or dental office remodeling certified. Fits medical and clinic cleaning.</li>
-          <li><b>Contact status:</b> Contractor Ruiz Construction Incorporated.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Miami-Dade certificate of use · medical center</div><div class="score">Score 91</div></div>
-        <h3>New certificate of use: Ancora Medical Centers</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Issued Dec 17, 2026</li>
-          <li><b>Site:</b> 1272 NW 119th St, Miami, FL 33167</li>
-          <li><b>Scope:</b> New certificate of use for a medical center. Fits medical and clinic cleaning.</li>
-          <li><b>Contact status:</b> Ancora Medical Centers LLC, 305-986-0112.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">New office opening · watch item</div><div class="score">Score 85</div></div>
-        <h3>Mora Capital Group opened its new Miami office</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Announced Dec 1, 2026</li>
-          <li><b>Site:</b> 201 S Biscayne Blvd Suite 2100, Miami, FL</li>
-          <li><b>Scope:</b> New office of about 11,000 sq ft. Fits recurring office cleaning and commercial move in cleaning.</li>
-          <li><b>Contact status:</b> No facilities contact published. Call the office or building management.</li>
-        </ul>
-      </article>
-    </div>
-    <div id="orlando" class="grid" role="tabpanel" hidden>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Orlando certificate of occupancy · office renovation</div><div class="score">Score 94</div></div>
-        <h3>Cogentbank office renovations</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Certificate issued Dec 22, 2026</li>
-          <li><b>Site:</b> 420 S Orange Ave, Orlando, FL</li>
-          <li><b>Scope:</b> Office renovations certified for occupancy. Fits recurring office cleaning and post construction final clean.</li>
-          <li><b>Contact status:</b> Contractor Roycik Construction LLC, 407-849-0025.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Orlando certificate of occupancy · imaging</div><div class="score">Score 93</div></div>
-        <h3>Precision Imaging Phase 2.1</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Certificate issued Dec 4, 2026</li>
-          <li><b>Site:</b> 3902 Millenia Blvd, Orlando, FL</li>
-          <li><b>Scope:</b> Imaging suite certified for occupancy. Fits medical and clinic cleaning.</li>
-          <li><b>Contact status:</b> Contractor 83 Construction LLC, 407-453-0682.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Orlando certificate of occupancy · swim school</div><div class="score">Score 92</div></div>
-        <h3>British Swim School tenant build out</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Certificate issued Dec 28, 2026</li>
-          <li><b>Site:</b> 12922 Sunstone Ave, Orlando, FL</li>
-          <li><b>Scope:</b> Tenant build out certified for occupancy. Fits schools, daycares, and post construction final clean.</li>
-          <li><b>Contact status:</b> Contractor Brick By Brick Solutions LLC, 786-325-4822.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <div class="cardtop"><div class="signal">Healthcare center groundbreaking · watch item</div><div class="score">Score 75</div></div>
-        <h3>Hope and Help broke ground on a new Orlando healthcare center</h3>
-        <ul class="meta">
-          <li><b>Timing:</b> Groundbreaking Oct 6, 2026. Opening expected in 2027.</li>
-          <li><b>Site:</b> 7750 S Orange Blossom Trail, Orlando, FL</li>
-          <li><b>Scope:</b> Nonprofit healthcare center for medical care, mental health, and patient support. Fits medical cleaning and a later post construction final clean.</li>
-          <li><b>Contact status:</b> CEO Thresa Giles named in the announcement. No facilities contact published.</li>
-        </ul>
-      </article>
-    </div>
-</div>
-</section>
-
-<section id="plan" style="padding-top:8px">
-  <div class="wrap">
-    <h2>Plans and pricing</h2>
-    <p class="sub">Start with one metro, or unlock the active metros in your state. Janitorial Radar serves commercial cleaning companies in our active US metros: Austin, Seattle, Denver, Miami, and Orlando. We are expanding nationwide by request.</p>
-    <div class="plans">
-      <div class="plan">
-        <div class="badge">Single metro</div>
-        <h2 style="margin-top:12px">Founding Metro</h2>
-        <div class="price">$99<span> / month <s style="color:#6b7280;font-size:16px">$199</s></span></div>
-        <p><strong>Founding 10 rate (50% off, locked 12 months).</strong> 30-day free trial, then $99/mo (reg. $199/mo). One job pays for the whole year. Cancel anytime.</p>
-        <p style="margin-top:8px"><a class="btn" href="https://buy.stripe.com/aFafZigpre6Y0bG47w2wU00?prefilled_promo_code=FOUNDING10">Start Your 30-Day Free Trial</a></p>
-        <ul>
-          <li>10 company founding cap per metro. The whole team is included. No per user logins.</li>
-          <li>A paid spot locks only after the first paid charge. Free trials do not lock a spot.</li>
-          <li>Personalized outreach email and call script templates bundled in.</li>
-          <li>Commercial Walkthrough and Bidding Checklist bundled in.</li>
-          <li>Weekly ranked list for Austin, Seattle, Denver, Miami, or Orlando, with source links.</li>
-        </ul>
+<main id="top">
+  <section class="hero-band">
+   <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Weekly leads for commercial cleaning companies</span>
+        <h1>Every commercial cleaning opportunity in your city — before anyone else calls.</h1>
+        <p class="sub">Expiring contracts, government RFPs, new buildings, ownership changes, and tenant build-outs — vetted and delivered to your team every week.</p>
+        <div class="cta-row">
+          <a class="btn btn-lg btn-green" href="https://buy.stripe.com/aFafZigpre6Y0bG47w2wU00?prefilled_promo_code=FOUNDING10">Start Your Free Month</a>
+        </div>
+        <p class="trust">
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5 6.5 12 13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day free trial</span><i>·</i>
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5 6.5 12 13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Whole team included</span><i>·</i>
+          <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5 6.5 12 13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Cancel anytime</span>
+        </p>
       </div>
-      <div class="plan state">
-        <div class="badge">Regional firms</div>
-        <h2 style="margin-top:12px">Founding Statewide</h2>
-        <div class="price">$299<span> / month <s style="color:#6b7280;font-size:16px">$499</s></span></div>
-        <p>For regional commercial cleaning firms. Launching first in Texas and Florida, where more than one metro is live.</p>
-        <p style="margin-top:8px"><a class="btn" href="https://buy.stripe.com/00wcN62yBbYQ4rW9rQ2wU01?prefilled_promo_code=FOUNDINGSTATE">Ask about Founding Statewide</a></p>
-        <ul>
-          <li>Unlocks all active metros in your state, plus state level RFPs and licenses.</li>
-          <li>Texas starts with Austin. Florida starts with Miami and Orlando.</li>
-          <li>Capped at 5 regional companies per state.</li>
-          <li>Outreach templates and walkthrough checklists included.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="tag">Regional &amp; Multi-State</span>
-        <h2 style="margin-top:12px">Multi-State / Enterprise</h2>
-        <div class="price">Custom<span style="color:#4b5563"> pricing</span></div>
-        <p>Built for multi-state and multi-county commercial cleaning firms. Tell us your states, counties, and facility types and we will build a custom weekly feed and quote.</p>
-        <ul>
-          <li>Custom mix of metros, counties, and US states</li>
-          <li>Tailored to your exact service lines and minimum building size</li>
-          <li>Dedicated weekly delivery format + whole BD team included</li>
-          <li>Expanding nationwide by request</li>
-        </ul>
-        <p style="margin-top:8px"><a class="btn" href="mailto:hello@janitorialradar.com?subject=Janitorial%20Radar%20%E2%80%94%20Multi-State%20%2F%20Enterprise%20Inquiry&amp;body=Company%20name%3A%0AYour%20name%20and%20role%3A%0AStates%20and%20counties%20you%20cover%3A%0AFacility%20types%20%2F%20service%20lines%3A%0AMinimum%20building%20size%20(sq%20ft)%3A%0APreferred%20delivery%20format%3A%0AAnything%20else%20we%20should%20know%3A%0A">Request Custom Quote</a></p>
+
+      <div class="digest-wrap">
+        <div class="tabs" role="tablist" aria-label="Choose a metro">
+          <button class="tab" role="tab" id="tab-austin" aria-controls="panel-austin" aria-selected="true">Austin</button>
+          <button class="tab" role="tab" id="tab-seattle" aria-controls="panel-seattle" aria-selected="false">Seattle</button>
+          <button class="tab" role="tab" id="tab-denver" aria-controls="panel-denver" aria-selected="false">Denver</button>
+          <button class="tab" role="tab" id="tab-miami" aria-controls="panel-miami" aria-selected="false">Miami</button>
+          <button class="tab" role="tab" id="tab-orlando" aria-controls="panel-orlando" aria-selected="false">Orlando</button>
+        </div>
+        <div class="digest" aria-label="Sample weekly digest">
+        <div class="panel" role="tabpanel" id="panel-austin" aria-labelledby="tab-austin">
+          <div class="digest-head">
+            <div class="digest-title">Weekly Digest · Austin</div>
+            <div class="live"><span class="pulse"></span>Live · Updated weekly</div>
+          </div>
+          <div class="lead">
+            <div><h3>1300 E 5th St</h3><p>First-generation office finish-out · Issued Nov 30</p></div>
+            <span class="tag">Finish-out</span>
+          </div>
+          <div class="lead">
+            <div><h3>401 S 1st St</h3><p>Office finish-out · Issued Dec 2</p></div>
+            <span class="tag">Finish-out</span>
+          </div>
+          <div class="lead">
+            <div><h3>1211 E 11th St</h3><p>Office converting to a medical clinic · Issued Dec 8</p></div>
+            <span class="tag blue">Medical</span>
+          </div>
+          <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-seattle" aria-labelledby="tab-seattle" hidden>
+          <div class="digest-head">
+            <div class="digest-title">Weekly Digest · Seattle</div>
+            <div class="live"><span class="pulse"></span>Live · Updated weekly</div>
+          </div>
+          <div class="lead">
+            <div><h3>1916 Boren Ave</h3><p>Talus Bio tenant improvements · Completed Dec 18</p></div>
+            <span class="tag">Tenant work</span>
+          </div>
+          <div class="lead">
+            <div><h3>600 University St</h3><p>Arnold &amp; Porter tenant improvements · Completed Dec 15</p></div>
+            <span class="tag">Tenant work</span>
+          </div>
+          <div class="lead">
+            <div><h3>Haller Lake &amp; SPU Control Center</h3><p>Planned municipal janitorial service bids · City of Seattle</p></div>
+            <span class="tag purple">Gov RFP</span>
+          </div>
+          <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-denver" aria-labelledby="tab-denver" hidden>
+          <div class="digest-head">
+            <div class="digest-title">Weekly Digest · Denver</div>
+            <div class="live"><span class="pulse"></span>Live · Updated weekly</div>
+          </div>
+          <div class="lead">
+            <div><h3>8700 Pena Blvd</h3><p>Commercial tenant finish, near the airport · Finaled Dec 28</p></div>
+            <span class="tag">Tenant finish</span>
+          </div>
+          <div class="lead">
+            <div><h3>650 15th St</h3><p>Commercial tenant finish, downtown · Finaled Dec 22</p></div>
+            <span class="tag">Tenant finish</span>
+          </div>
+          <div class="lead">
+            <div><h3>City of Denver Janitorial Contract</h3><p>Expiring municipal cleaning contract · Rebid window ahead (Mar 31)</p></div>
+            <span class="tag amber">Contract Rebid</span>
+          </div>
+          <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-miami" aria-labelledby="tab-miami" hidden>
+          <div class="digest-head">
+            <div class="digest-title">Weekly Digest · Miami</div>
+            <div class="live"><span class="pulse"></span>Live · Updated weekly</div>
+          </div>
+          <div class="lead">
+            <div><h3>800 Brickell Ave, Suite 1600</h3><p>Professional office remodel · Completed Dec 28</p></div>
+            <span class="tag">Remodel</span>
+          </div>
+          <div class="lead">
+            <div><h3>50 NE 9th St</h3><p>Professional office remodel · Completed Dec 16</p></div>
+            <span class="tag">Remodel</span>
+          </div>
+          <div class="lead">
+            <div><h3>1641 NW 20th St</h3><p>Medical or dental office · Certified Dec 22</p></div>
+            <span class="tag blue">Medical</span>
+          </div>
+          <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-orlando" aria-labelledby="tab-orlando" hidden>
+          <div class="digest-head">
+            <div class="digest-title">Weekly Digest · Orlando</div>
+            <div class="live"><span class="pulse"></span>Live · Updated weekly</div>
+          </div>
+          <div class="lead">
+            <div><h3>420 S Orange Ave</h3><p>Cogentbank office renovations · Certified Dec 22</p></div>
+            <span class="tag">Renovation</span>
+          </div>
+          <div class="lead">
+            <div><h3>3902 Millenia Blvd</h3><p>Precision Imaging suite · Certified Dec 4</p></div>
+            <span class="tag blue">Medical</span>
+          </div>
+          <div class="lead">
+            <div><h3>12922 Sunstone Ave</h3><p>British Swim School tenant build-out · Certified Dec 28</p></div>
+            <span class="tag">Build-out</span>
+          </div>
+          <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
+        </div>
+        </div>
       </div>
     </div>
-    <div style="margin-top:20px;padding:18px 20px;border:1px solid #d1d5db;border-radius:10px;background:#f9fafb">
-      <strong>Not ready for Weekly yet? Get the Free Anonymized Monthly Market Recap.</strong>
-      <p style="margin:6px 0 12px;color:#4b5563">Once a month we send anonymized proof of what Weekly members saw first in your metro (neighborhood, square footage, and completion timing — zero street addresses or contacts so paying members never face extra competition).</p>
-      <a class="btn" id="recap" href="mailto:hello@janitorialradar.com?subject=Free%20Monthly%20Market%20Recap&amp;body=Please%20add%20me%20to%20the%20Free%20Monthly%20Market%20Recap.%0A%0ACompany%20name%3A%0AMetro%20(Austin%2C%20Seattle%2C%20Denver%2C%20Miami%2C%20or%20Orlando)%3A%0ABest%20email%20for%20delivery%3A%0A">Get the Free Monthly Market Recap</a>
+   </div>
+  </section>
+
+  <section class="block how" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How it works</span>
+        <h2>From early signal to first call</h2>
+        <p>Three simple steps. About 60 seconds to get started.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="stepno">01</span>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="5"/>
+              <path d="M12 12 18.4 5.6"/>
+              <circle cx="15.6" cy="14.8" r="1.1" fill="currentColor" stroke="none"/>
+              <circle cx="8.6" cy="9.2" r=".9" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <h3>We scan for fresh signals</h3>
+          <p>Expiring contracts, government RFPs, new buildings, ownership changes, and tenant build-outs — sourced and scored across your metro.</p>
+        </div>
+        <div class="step">
+          <span class="stepno">02</span>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="3.5" width="14" height="17" rx="2.2"/>
+              <path d="M9 8.5h6M9 12h4"/>
+              <path d="M8.6 16.2 10.2 17.8 13.6 14.4"/>
+            </svg>
+          </div>
+          <h3>Every lead is checked</h3>
+          <p>Your weekly digest shows what changed, when, and the direct contact details to reach out first.</p>
+        </div>
+        <div class="step">
+          <span class="stepno">03</span>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13.2 2.8 5.2 13.4h5.6l-1 7.8 8-10.6h-5.6l1-7.8z"/>
+            </svg>
+          </div>
+          <h3>Reach out first</h3>
+          <p>Outreach templates and a walkthrough checklist help you call before competitors do.</p>
+        </div>
+      </div>
     </div>
+  </section>
 
-  </div>
-</section>
-
-<section id="picker" style="padding-top:8px">
-  <div class="wrap">
-    <h2>60 second preference picker</h2>
-    <p class="sub">After signup, tell us which metros and commercial cleaning verticals you want. We use this to tailor your Tuesday digest. You can update it anytime, and your whole team is included.</p>
-    <div class="picker">
-      <strong>Already subscribed? Set your territory and service lines.</strong>
-      <p style="margin:12px 0 0"><a class="btn" href="preferences.html">Open the Preference Picker</a></p>
+  <section class="block pricing" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Pricing</span>
+        <h2>Simple founding pricing</h2>
+        <p>One plan per company. Your whole team is included.</p>
+      </div>
+      <div class="plans">
+        <div class="plan featured">
+          <div class="plan-top"><span class="plan-name">Single Metro · Founding 10</span><span class="pill">Most popular</span></div>
+          <div class="price"><span class="was">$199</span><span class="now">$99</span><span class="per">/ month</span></div>
+          <p class="note">30-Day Free Trial · Locked 12 Months</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Weekly list for one metro: Austin, Seattle, Denver, Miami, or Orlando</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Capped at 10 founding companies per metro</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included, no per-seat fees</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals &amp; minimum sq ft</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Outreach scripts and walkthrough checklists</li>
+          </ul>
+          <a class="btn btn-lg btn-green" href="https://buy.stripe.com/aFafZigpre6Y0bG47w2wU00?prefilled_promo_code=FOUNDING10">Start Your Free Month</a>
+        </div>
+        <div class="plan soft">
+          <div class="plan-top"><span class="plan-name">Statewide · Founding</span><span class="pill slate">Regional firms</span></div>
+          <div class="price"><span class="was">$499</span><span class="now">$299</span><span class="per">/ month</span></div>
+          <p class="note">Locked 12 Months</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>All active metros in one state</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals &amp; minimum sq ft</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Outreach scripts and walkthrough checklists</li>
+          </ul>
+          <a class="btn btn-lg btn-slate" href="https://buy.stripe.com/00wcN62yBbYQ4rW9rQ2wU01?prefilled_promo_code=FOUNDINGSTATE">Get Statewide</a>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bar"><div><b>Multi-State / Enterprise</b> <span>· Custom quote for coverage across several states</span></div><a href="mailto:hello@janitorialradar.com?subject=Janitorial%20Radar%20%E2%80%94%20Multi-State%20%2F%20Enterprise%20Inquiry">Request a custom quote →</a></div>
+        <div class="bar"><div><b>Free Monthly Market Recap</b> <span>· Anonymized monthly summary of your metro</span></div><a href="mailto:hello@janitorialradar.com?subject=Free%20Monthly%20Market%20Recap">Get the free recap →</a></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="faq" class="faq" style="padding-top:8px">
-  <div class="wrap">
-    <h2>FAQ</h2>
-    <details open><summary>Is this a list of companies to sell to?</summary><p>No. It is a list of places where something recently changed that can create cleaning work.</p></details>
-    <details><summary>Do you send the outreach for me?</summary><p>No. You send from your own email or phone. Templates and the walkthrough checklist are included.</p></details>
-    <details><summary>Does the 10 company cap limit logins?</summary><p>No. The cap is 10 companies per metro. Everyone at a subscribing company can use the list.</p></details>
-    <details><summary>Does a free trial take a founding spot?</summary><p>No. A spot locks only after the first paid charge.</p></details>
-    <details><summary>What if my metro is not listed yet?</summary><p>Janitorial Radar serves commercial cleaning companies in Austin, Seattle, Denver, Miami, and Orlando. We are expanding nationwide by request, so email support@janitorialradar.com to ask about your area.</p></details>
-    <details><summary>What if a lead is wrong?</summary><p>Reply to your weekly list and we will review it and correct the next one.</p></details>
-  </div>
-</section>
+  <section class="block faq" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="qs">
+        <details open>
+          <summary>What kinds of opportunities do you track?</summary>
+          <p>We track expiring cleaning contracts and rebids, government and institutional RFPs, newly completed commercial buildings, ownership turnovers, and tenant build-outs across 10 commercial cleaning verticals — filtered to the spaces your team actually wants.</p>
+        </details>
+        <details open>
+          <summary>How many companies per metro?</summary>
+          <p>Single Metro is capped at 10 founding companies in each metro, so your list is never shared with dozens of local competitors.</p>
+        </details>
+        <details open>
+          <summary>Do I pay per user seat?</summary>
+          <p>No. Pricing is per company, and your whole team is included at no extra cost.</p>
+        </details>
+        <details open>
+          <summary>How does the 30-day free trial work?</summary>
+          <p>Single Metro starts with 30 days free, then $99/mo at the founding rate, locked for 12 months. Cancel anytime before the trial ends and you won't be charged. A founding spot is only taken after the first paid month.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <div class="wrap">
-    <strong style="color:#102033">Janitorial Radar</strong><br>
-    <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a> · <a href="mailto:hello@janitorialradar.com">hello@janitorialradar.com</a><br>
-    605 West 9th Street #1309, Austin, TX 78701<br>
-    <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · <a href="preferences.html">Subscriber Preferences</a><br>
+  <div class="wrap foot">
+    <div>Janitorial Radar · 605 West 9th Street #1309, Austin, TX 78701 · <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a> · <a href="mailto:hello@janitorialradar.com">hello@janitorialradar.com</a></div>
+    <div class="foot-links"><a href="preferences.html">Preferences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
   </div>
 </footer>
+
 <script>
-document.querySelectorAll('.tab').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected','false'));
-    btn.setAttribute('aria-selected','true');
-    const city=btn.dataset.city;
-    ['austin','seattle','denver','miami','orlando'].forEach(id=>{
-      document.getElementById(id).hidden = city!==id;
+  (function(){
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    function select(tab){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ select(t); });
+      t.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          var n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          select(n); n.focus(); e.preventDefault();
+        }
+      });
     });
-  });
-});
+  })();
 </script>
 </body>
 </html>
