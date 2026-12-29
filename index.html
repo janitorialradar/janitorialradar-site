@@ -94,6 +94,25 @@
   .tag.purple{color:#6D28D9;background:#F3E8FF}
   .digest-foot{padding:14px 24px;background:#FCFBF8;border-top:1px solid var(--hair);font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
 
+
+  /* ---------- What one full lead includes ---------- */
+  .leadpreview{background:var(--linen-2);border-top:1px solid rgba(15,37,55,.06);border-bottom:1px solid rgba(15,37,55,.06)}
+  .lp-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:center}
+  .lp-copy .kicker{display:inline-block;margin-bottom:12px}
+  .lp-copy h2{margin:0 0 14px;font-size:34px;line-height:1.15;letter-spacing:-.025em;color:var(--navy)}
+  .lp-copy p{margin:0 0 14px;font-size:16.5px;color:var(--body)}
+  .lp-volume{margin-top:18px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;font-size:15px;color:var(--navy-2)}
+  .lp-card{background:#fff;border:1px solid rgba(15,37,55,.09);border-radius:20px;overflow:hidden;box-shadow:0 1px 1px rgba(15,37,55,.04),0 18px 36px -18px rgba(15,37,55,.18)}
+  .lp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid var(--hair);background:linear-gradient(#FFFFFF,#FCFBF8)}
+  .lp-head b{font-size:15.5px;color:var(--navy)}
+  .lp-rows{margin:0;padding:6px 22px}
+  .lp-row{display:grid;grid-template-columns:170px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid #F1ECE3}
+  .lp-row:last-child{border-bottom:0}
+  .lp-row dt{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+  .lp-row dd{margin:0;font-size:15px;color:var(--navy)}
+  .lp-row dd small{display:block;margin-top:3px;font-size:13.5px;color:var(--body)}
+  .lp-foot{padding:12px 22px;background:#FCFBF8;border-top:1px solid var(--hair);font-size:13px;color:var(--muted)}
+
   /* ---------- How it works: crisp white ---------- */
   section.block{padding:84px 0}
   .how{background:#fff;border-top:1px solid rgba(15,37,55,.06);border-bottom:1px solid rgba(15,37,55,.06)}
@@ -176,7 +195,8 @@
   .foot-links{display:flex;gap:18px}
 
   @media (max-width:900px){
-    .hero-grid,.plans,.steps,.bars{grid-template-columns:1fr}
+    .hero-grid,.plans,.steps,.bars,.lp-grid{grid-template-columns:1fr}
+    .lp-grid{gap:32px}
     .enterprise-banner{flex-direction:column;align-items:flex-start;padding:24px 22px}
     .enterprise-banner .btn{width:100%}
     .hero{padding:52px 0 64px}
@@ -196,6 +216,9 @@
     .digest-head,.digest-foot{padding-left:18px;padding-right:18px}
     .tag{justify-self:start}
     .digest-foot{flex-direction:column;gap:2px}
+    .lp-row{grid-template-columns:1fr;gap:4px}
+    .lp-copy h2{font-size:28px}
+    .lp-head,.lp-rows,.lp-foot{padding-left:18px;padding-right:18px}
     .bar{flex-direction:column;align-items:flex-start;gap:6px}
     .cta-row .btn{width:100%}
     h1{font-size:36px}
@@ -332,7 +355,7 @@
             <div class="live"><span class="pulse"></span>Sample digest</div>
           </div>
           <div class="lead">
-            <div><h3>8700 Pena Blvd</h3><p>Commercial tenant finish, near the airport · Finaled Dec 28</p></div>
+            <div><h3>600 17th St</h3><p>Commercial tenant finish, downtown · Finaled Dec 21</p></div>
             <span class="tag">Tenant finish</span>
           </div>
           <div class="lead">
@@ -388,6 +411,43 @@
       </div>
     </div>
    </div>
+  </section>
+
+  <section class="block leadpreview" id="full-lead">
+    <div class="wrap lp-grid">
+      <div class="lp-copy">
+        <span class="kicker">What you receive</span>
+        <h2>What one full lead includes</h2>
+        <p>The city tabs above show the short digest view. Here is the full detail that comes with each lead in your inbox, using a real past Austin opportunity.</p>
+        <p>Every lead tells you what changed and when, which services fit, the best contact to reach first, and a suggested opener, so your team can call before other cleaners know the job exists.</p>
+        <div class="lp-volume">Typical weekly digest: 8 to 15 vetted commercial opportunities per city, filtered to your building types and services.</div>
+      </div>
+      <div class="lp-card" aria-label="Sample of one full lead">
+        <div class="lp-head">
+          <b>1211 E 11th St, Unit 202 · Austin, TX</b>
+          <span class="tag blue">Medical</span>
+        </div>
+        <dl class="lp-rows">
+          <div class="lp-row">
+            <dt>Property &amp; Trigger</dt>
+            <dd>Office suite converted to a medical office<small>Certificate of occupancy issued Dec 8, 2026</small></dd>
+          </div>
+          <div class="lp-row">
+            <dt>Fit &amp; Services</dt>
+            <dd>Medical Clinic · Routine Janitorial + Deep Sanitation<small>Also a fit for post-construction cleaning before the practice opens</small></dd>
+          </div>
+          <div class="lp-row">
+            <dt>Best Contact to Reach First</dt>
+            <dd>General contractor on the permit: Capital TI Group Inc, 512-762-0560<small>No facilities manager was listed for this suite, so start with the GC or building office and ask for the facilities or property manager.</small></dd>
+          </div>
+          <div class="lp-row">
+            <dt>Outreach Angle + Checklist</dt>
+            <dd>&ldquo;I saw the suite at 1211 E 11th St was converted to a medical office. Who is handling cleaning there, and could we set up a short walkthrough before you open?&rdquo;<small>Paired with the medical walkthrough checklist included in your plan.</small></dd>
+          </div>
+        </dl>
+        <div class="lp-foot">Sample of a past lead, shown in the format subscribers receive. Contacts vary by lead: a named buyer on government RFPs and rebids, or the GC, property manager, or owner on early build-outs.</div>
+      </div>
+    </div>
   </section>
 
   <section class="block how" id="how">
@@ -462,7 +522,7 @@
         <div class="plan soft">
           <div class="plan-top"><span class="plan-name">Single City Pro</span><span class="pill">Same-day alerts</span></div>
           <div class="price"><span class="was">$249</span><span class="now">$149</span><span class="per">/ month</span></div>
-          <p class="note">Same-Day Alerts · Locked 12 Months</p>
+          <p class="note">Same-Day Alerts · Locked 12 Months · Billed from signup</p>
           <ul>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Same-day alerts sent the day new opportunities hit, plus a weekly rollup</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Introductory pricing available for early subscribers</li>
@@ -475,7 +535,7 @@
         <div class="plan soft">
           <div class="plan-top"><span class="plan-name">Statewide</span><span class="pill slate">Regional firms</span></div>
           <div class="price"><span class="was">$499</span><span class="now">$299</span><span class="per">/ month</span></div>
-          <p class="note">Locked 12 Months</p>
+          <p class="note">Locked 12 Months · Billed from signup</p>
           <ul>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>All active cities in one state</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included</li>
@@ -495,8 +555,8 @@
       </div>
       <div class="bars">
         <div class="bar">
-          <div><b>Free Monthly Market Recap</b><br><span>Anonymized monthly snapshot of commercial activity in your city.</span></div>
-          <button type="button" class="linkbtn" data-modal="recap">Get the free recap →</button>
+          <div><b>Free Monthly Market Recap + 1 Free Lead</b><br><span>Monthly snapshot of commercial activity in your city, plus 1 real commercial lead sent to your inbox within 48 hours so you can see the full format with no credit card.</span></div>
+          <button type="button" class="linkbtn" data-modal="recap">Get 1 Free Lead + Recap →</button>
         </div>
         <div class="bar">
           <div><b>Coming to Your City Soon</b><br><span>We are expanding to new cities every month based on demand.</span></div>
@@ -515,11 +575,11 @@
       <div class="qs">
         <details open>
           <summary>What kinds of opportunities do you track?</summary>
-          <p>We track expiring cleaning contracts and rebids, government and institutional RFPs, newly completed commercial buildings, ownership turnovers, and tenant build-outs across 10 commercial cleaning verticals, filtered to the spaces your team actually wants.</p>
+          <p>We track expiring cleaning contracts and rebids, government and institutional RFPs, newly completed commercial buildings, ownership turnovers, and tenant build-outs across 9 commercial building types and 6 service lines (routine janitorial, floor care, commercial windows, deep sanitation, post-construction, and day porter), filtered to the spaces your team actually wants.</p>
         </details>
         <details open>
-          <summary>How many companies per city?</summary>
-          <p>Introductory pricing is available for early subscribers. Your introductory rate is locked for 12 paid months before moving to standard pricing.</p>
+          <summary>Will every cleaning company in my city get the exact same leads?</summary>
+          <p>No. Every company filters by its own building types, service lines, and neighborhoods, so a medical-focused crew and a floor-care or post-construction crew are not chasing the same list. Introductory pricing is also limited to early subscribers before moving to standard rates.</p>
         </details>
         <details open>
           <summary>Do I pay per user seat?</summary>
@@ -527,7 +587,7 @@
         </details>
         <details open>
           <summary>How does the 30-day free trial work?</summary>
-          <p>Single City starts with 30 days free, then $99/mo at the introductory rate, locked for 12 months (standard rate $199/mo afterward). Cancel anytime before the trial ends and you won't be charged.</p>
+          <p>Single City starts with 30 days free, then $99/mo at the introductory rate, locked for 12 months (standard rate $199/mo afterward). Cancel anytime before the trial ends and you won't be charged. 1-click self-serve cancel anytime, no phone call required.</p>
         </details>
       </div>
     </div>
@@ -597,10 +657,10 @@
         ]
       },
       recap: {
-        title: 'Free Monthly Market Recap',
-        sub: 'Get a free monthly snapshot of commercial activity in your city.',
+        title: 'Get 1 Free Lead + Monthly Recap',
+        sub: 'See the exact format before you ever enter a card. We will send 1 real commercial lead for your city within 48 hours, plus our monthly market snapshot.',
         subject: 'Janitorial Radar - Free Monthly Market Recap Signup',
-        submit: 'Send Me the Recap',
+        submit: 'Send My Free Lead',
         fields: [
           { name: 'Name', label: 'Name', type: 'text', required: true, autocomplete: 'name' },
           { name: 'Work Email', label: 'Work Email', type: 'email', required: true, autocomplete: 'email' },
