@@ -145,7 +145,12 @@
   .plan.soft .check{background:#fff}
   .check svg{width:11px;height:11px}
   .plan .btn{margin-top:auto;width:100%}
-  .bars{max-width:1120px;margin:20px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .enterprise-banner{max-width:1120px;margin:20px auto 0;background:linear-gradient(135deg,#ffffff 0%,#f5f8fb 100%);color:var(--navy);border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 22px 48px -22px rgba(0,0,0,.55)}
+  .enterprise-banner .eb-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-dark);background:var(--green-soft);padding:4px 10px;border-radius:999px;margin-bottom:8px}
+  .enterprise-banner h3{margin:0 0 6px;font-size:22px;line-height:1.2;color:var(--navy)}
+  .enterprise-banner p{margin:0;font-size:15px;color:#475569;max-width:660px}
+  .enterprise-banner .btn{flex:none;white-space:nowrap}
+  .bars{max-width:1120px;margin:16px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .bar{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px 22px;font-size:14.5px}
   .bar b{font-weight:600;color:#fff}
   .bar span{color:#B9C7D4}
@@ -172,6 +177,8 @@
 
   @media (max-width:900px){
     .hero-grid,.plans,.steps,.bars{grid-template-columns:1fr}
+    .enterprise-banner{flex-direction:column;align-items:flex-start;padding:24px 22px}
+    .enterprise-banner .btn{width:100%}
     .hero{padding:52px 0 64px}
     h1{font-size:42px}
     .navlinks a:not(.btn){display:none}
@@ -478,11 +485,15 @@
           <a class="btn btn-lg btn-slate" href="https://buy.stripe.com/00wcN62yBbYQ4rW9rQ2wU01?prefilled_promo_code=INTROSTATE">Get Statewide</a>
         </div>
       </div>
-      <div class="bars">
-        <div class="bar">
-          <div><b>Multi-State / Enterprise</b><br><span>Coverage across multiple states or custom cities, with your whole team included across every branch.</span></div>
-          <button type="button" class="linkbtn" data-modal="quote">Request Custom Quote →</button>
+      <div class="enterprise-banner">
+        <div>
+          <span class="eb-tag">Custom Coverage</span>
+          <h3>Multi-State / Enterprise</h3>
+          <p>Coverage across multiple states or custom cities, with your whole team included across every branch and dedicated onboarding.</p>
         </div>
+        <button type="button" class="btn btn-lg btn-slate" data-modal="quote">Request Custom Quote</button>
+      </div>
+      <div class="bars">
         <div class="bar">
           <div><b>Free Monthly Market Recap</b><br><span>Anonymized monthly snapshot of commercial activity in your city.</span></div>
           <button type="button" class="linkbtn" data-modal="recap">Get the free recap →</button>
