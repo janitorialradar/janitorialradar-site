@@ -124,7 +124,7 @@
   .pricing .kicker{color:#6EE7B7}
   .pricing .sec-head h2{color:#fff}
   .pricing .sec-head p{color:#B9C7D4}
-  .plans{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;max-width:920px;margin:0 auto;align-items:stretch}
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1120px;margin:0 auto;align-items:stretch}
   .plan{border-radius:22px;padding:32px 30px 28px;display:flex;flex-direction:column;position:relative}
   .plan.featured{background:#fff;color:var(--navy);border:1px solid rgba(255,255,255,.6);box-shadow:0 0 0 3px rgba(16,185,129,.55),0 30px 60px -24px rgba(0,0,0,.55);overflow:hidden}
   .plan.featured::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#059669,#34D399)}
@@ -145,8 +145,8 @@
   .plan.soft .check{background:#fff}
   .check svg{width:11px;height:11px}
   .plan .btn{margin-top:auto;width:100%}
-  .bars{max-width:920px;margin:20px auto 0;display:grid;gap:10px}
-  .bar{display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:15px 20px;font-size:14.5px}
+  .bars{max-width:1120px;margin:20px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .bar{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px 22px;font-size:14.5px}
   .bar b{font-weight:600;color:#fff}
   .bar span{color:#B9C7D4}
   .bar a{font-weight:600;color:#6EE7B7;text-decoration:none;white-space:nowrap}
@@ -171,7 +171,7 @@
   .foot-links{display:flex;gap:18px}
 
   @media (max-width:900px){
-    .hero-grid,.plans,.steps{grid-template-columns:1fr}
+    .hero-grid,.plans,.steps,.bars{grid-template-columns:1fr}
     .hero{padding:52px 0 64px}
     h1{font-size:42px}
     .navlinks a:not(.btn){display:none}
@@ -422,11 +422,28 @@
           </ul>
           <a class="btn btn-lg btn-slate" href="https://buy.stripe.com/00wcN62yBbYQ4rW9rQ2wU01?prefilled_promo_code=FOUNDINGSTATE">Get Statewide</a>
         </div>
+        <div class="plan soft">
+          <div class="plan-top"><span class="plan-name">Multi-State / Enterprise</span><span class="pill slate">Custom</span></div>
+          <div class="price"><span class="now" style="font-size:38px">Custom</span></div>
+          <p class="note">Tailored to your footprint</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Coverage across multiple states or custom metros</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included across every branch</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals &amp; minimum sq ft</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Priority expansion into new markets</li>
+          </ul>
+          <a class="btn btn-lg btn-slate" href="mailto:hello@janitorialradar.com?subject=Janitorial%20Radar%20-%20Multi-State%20%2F%20Enterprise%20Inquiry">Request Custom Quote</a>
+        </div>
       </div>
       <div class="bars">
-        <div class="bar"><div><b>Multi-State / Enterprise</b> <span>· Custom quote for coverage across several states</span></div><a href="mailto:hello@janitorialradar.com?subject=Janitorial%20Radar%20-%20Multi-State%20%2F%20Enterprise%20Inquiry">Request a custom quote →</a></div>
-        <div class="bar"><div><b>Coming to Your City Soon</b> <span>· Expanding to new metros by request</span></div><a href="mailto:hello@janitorialradar.com?subject=Request%20a%20New%20Metro">Request your metro →</a></div>
-        <div class="bar"><div><b>Free Monthly Market Recap</b> <span>· Anonymized monthly summary of your metro</span></div><a href="mailto:hello@janitorialradar.com?subject=Free%20Monthly%20Market%20Recap">Get the free recap →</a></div>
+        <div class="bar">
+          <div><b>Free Monthly Market Recap</b><br><span>Anonymized monthly snapshot of commercial activity in your metro.</span></div>
+          <a href="mailto:hello@janitorialradar.com?subject=Free%20Monthly%20Market%20Recap">Get the free recap →</a>
+        </div>
+        <div class="bar">
+          <div><b>Coming to Your City Soon</b><br><span>We are expanding to new metros every month based on demand.</span></div>
+          <a href="mailto:hello@janitorialradar.com?subject=Request%20a%20New%20Metro">Request your metro →</a>
+        </div>
       </div>
     </div>
   </section>
