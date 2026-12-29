@@ -145,7 +145,7 @@
   .plan.soft .check{background:#fff}
   .check svg{width:11px;height:11px}
   .plan .btn{margin-top:auto;width:100%}
-  .bars{max-width:1120px;margin:20px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .bars{max-width:1120px;margin:20px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .bar{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px 22px;font-size:14.5px}
   .bar b{font-weight:600;color:#fff}
   .bar span{color:#B9C7D4}
@@ -197,6 +197,48 @@
     section.block{padding:64px 0}
     .plan{padding:28px 22px 24px}
   }
+
+  /* ---------- In-page request forms ---------- */
+  button.linkbtn{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;font-weight:600;color:#059669;cursor:pointer;white-space:nowrap}
+  button.linkbtn:hover{text-decoration:underline}
+  button.linkbtn:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+  .bar button.linkbtn{color:#6EE7B7}
+  .modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(15,37,55,.58);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+  .modal-overlay[hidden]{display:none}
+  .modal{position:relative;width:100%;max-width:480px;max-height:calc(100vh - 40px);overflow-y:auto;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:22px;padding:32px 30px 28px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);animation:modalIn .18s ease-out}
+  @keyframes modalIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .modal::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,#059669,#34D399)}
+  .modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--hair);background:#FCFBF8;color:var(--navy-2);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+  .modal-close:hover{background:var(--linen)}
+  .modal-close:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .modal h2{margin:0 40px 6px 0;font-size:24px;letter-spacing:-.02em;color:var(--navy);font-weight:700}
+  .modal .modal-sub{margin:0 0 20px;font-size:15px;color:var(--body)}
+  .mform{display:grid;gap:14px}
+  .mfield{display:grid;gap:6px}
+  .mfield label{font-size:14px;font-weight:600;color:var(--navy)}
+  .mfield .opt{font-weight:500;color:var(--muted)}
+  .mfield input,.mfield select,.mfield textarea{width:100%;font:inherit;font-size:16px;color:var(--navy);background:#FCFBF8;border:1.5px solid #D9D2C4;border-radius:12px;padding:11px 13px;outline:none;transition:border-color .15s,box-shadow .15s}
+  .mfield textarea{min-height:110px;resize:vertical}
+  .mfield input:focus,.mfield select:focus,.mfield textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(5,150,105,.15);background:#fff}
+  .mfield [hidden]{display:none}
+  .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .modal .btn{border:0;cursor:pointer;font:inherit;font-weight:600;width:100%;margin-top:4px}
+  .modal .btn[disabled]{opacity:.7;cursor:progress}
+  .mstatus{margin:0;font-size:14px;color:#9A3412}
+  .mstatus:empty{display:none}
+  .mstatus a{color:var(--green-dark);font-weight:600}
+  .msuccess{text-align:center;padding:14px 4px 6px}
+  .msuccess .ok{width:60px;height:60px;border-radius:50%;background:var(--green-soft);border:1px solid var(--green-line);color:var(--green-dark);display:grid;place-items:center;margin:0 auto 16px}
+  .msuccess .ok svg{width:30px;height:30px}
+  .msuccess h2{margin:0 0 8px}
+  .msuccess p{margin:0 0 22px;color:var(--body);font-size:16px}
+  .msuccess .btn{width:auto;padding:0 28px}
+  body.modal-open{overflow:hidden}
+  @media (max-width:560px){
+    .modal-overlay{padding:12px;align-items:flex-start}
+    .modal{padding:28px 20px 22px;border-radius:18px;margin:auto 0}
+    .modal h2{font-size:21px}
+  }
 </style>
 </head>
 <body>
@@ -231,7 +273,7 @@
       </div>
 
       <div class="digest-wrap">
-        <div class="tabs" role="tablist" aria-label="Choose a metro">
+        <div class="tabs" role="tablist" aria-label="Choose a city">
           <button class="tab" role="tab" id="tab-austin" aria-controls="panel-austin" aria-selected="true">Austin</button>
           <button class="tab" role="tab" id="tab-seattle" aria-controls="panel-seattle" aria-selected="false">Seattle</button>
           <button class="tab" role="tab" id="tab-denver" aria-controls="panel-denver" aria-selected="false">Denver</button>
@@ -335,7 +377,7 @@
           <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
         </div>
         </div>
-        <p style="margin:12px 2px 0;font-size:13px;color:#475569;text-align:right">Don&#39;t see your city yet? More metros coming soon. <a href="mailto:hello@janitorialradar.com?subject=Request%20a%20New%20Metro" style="color:#059669;font-weight:600;text-decoration:none">Request your metro →</a></p>
+        <p style="margin:12px 2px 0;font-size:13px;color:#475569;text-align:right">Don&#39;t see your city yet? More cities coming soon. <button type="button" class="linkbtn" data-modal="city">Request your city →</button></p>
       </div>
     </div>
    </div>
@@ -361,7 +403,7 @@
             </svg>
           </div>
           <h3>We scan for fresh signals</h3>
-          <p>Expiring contracts, government RFPs, new buildings, ownership changes, and tenant build-outs, sourced and scored across your metro.</p>
+          <p>Expiring contracts, government RFPs, new buildings, ownership changes, and tenant build-outs, sourced and scored across your city and surrounding area.</p>
         </div>
         <div class="step">
           <span class="stepno">02</span>
@@ -398,51 +440,56 @@
       </div>
       <div class="plans">
         <div class="plan featured">
-          <div class="plan-top"><span class="plan-name">Single Metro · Founding 10</span><span class="pill">Most popular</span></div>
+          <div class="plan-top"><span class="plan-name">Single City · Founding 10</span><span class="pill">Most popular</span></div>
           <div class="price"><span class="was">$199</span><span class="now">$99</span><span class="per">/ month</span></div>
           <p class="note">30-Day Free Trial · Locked 12 Months</p>
           <ul>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Weekly list for one metro: Austin, Seattle, Denver, Miami, or Orlando</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Capped at 10 founding companies per metro</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Weekly digest for one city and surrounding area: Austin, Seattle, Denver, Miami, or Orlando</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Capped at 10 founding companies per city</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included, no per-seat fees</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals &amp; minimum sq ft</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Outreach scripts and walkthrough checklists</li>
           </ul>
           <a class="btn btn-lg btn-green" href="https://buy.stripe.com/aFafZigpre6Y0bG47w2wU00?prefilled_promo_code=FOUNDING10">Start Your Free Month</a>
+        </div>
+        <div class="plan soft">
+          <div class="plan-top"><span class="plan-name">Single City Pro · Founding</span><span class="pill">Same-day alerts</span></div>
+          <div class="price"><span class="was">$249</span><span class="now">$149</span><span class="per">/ month</span></div>
+          <p class="note">Same-Day Alerts · Locked 12 Months</p>
+          <ul>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Same-day alerts sent the day new opportunities hit, plus a weekly rollup</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Capped at 10 founding companies per city</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included, no per-seat fees</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Outreach scripts and walkthrough checklists</li>
+          </ul>
+          <a class="btn btn-lg btn-green" href="https://buy.stripe.com/bJeeVe4GJ9QI2jO6fE2wU02?prefilled_promo_code=FOUNDINGPRO">Get Same-Day Alerts</a>
         </div>
         <div class="plan soft">
           <div class="plan-top"><span class="plan-name">Statewide · Founding</span><span class="pill slate">Regional firms</span></div>
           <div class="price"><span class="was">$499</span><span class="now">$299</span><span class="per">/ month</span></div>
           <p class="note">Locked 12 Months</p>
           <ul>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>All active metros in one state</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>All active cities in one state</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals &amp; minimum sq ft</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Outreach scripts and walkthrough checklists</li>
           </ul>
           <a class="btn btn-lg btn-slate" href="https://buy.stripe.com/00wcN62yBbYQ4rW9rQ2wU01?prefilled_promo_code=FOUNDINGSTATE">Get Statewide</a>
         </div>
-        <div class="plan soft">
-          <div class="plan-top"><span class="plan-name">Multi-State / Enterprise</span><span class="pill slate">Custom</span></div>
-          <div class="price"><span class="now" style="font-size:38px">Custom</span></div>
-          <p class="note">Tailored to your footprint</p>
-          <ul>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Coverage across multiple states or custom metros</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included across every branch</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals &amp; minimum sq ft</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Priority expansion into new markets</li>
-          </ul>
-          <a class="btn btn-lg btn-slate" href="mailto:hello@janitorialradar.com?subject=Janitorial%20Radar%20-%20Multi-State%20%2F%20Enterprise%20Inquiry">Request Custom Quote</a>
-        </div>
       </div>
       <div class="bars">
         <div class="bar">
-          <div><b>Free Monthly Market Recap</b><br><span>Anonymized monthly snapshot of commercial activity in your metro.</span></div>
-          <a href="mailto:hello@janitorialradar.com?subject=Free%20Monthly%20Market%20Recap">Get the free recap →</a>
+          <div><b>Multi-State / Enterprise</b><br><span>Coverage across multiple states or custom cities, with your whole team included across every branch.</span></div>
+          <button type="button" class="linkbtn" data-modal="quote">Request Custom Quote →</button>
         </div>
         <div class="bar">
-          <div><b>Coming to Your City Soon</b><br><span>We are expanding to new metros every month based on demand.</span></div>
-          <a href="mailto:hello@janitorialradar.com?subject=Request%20a%20New%20Metro">Request your metro →</a>
+          <div><b>Free Monthly Market Recap</b><br><span>Anonymized monthly snapshot of commercial activity in your city.</span></div>
+          <button type="button" class="linkbtn" data-modal="recap">Get the free recap →</button>
+        </div>
+        <div class="bar">
+          <div><b>Coming to Your City Soon</b><br><span>We are expanding to new cities every month based on demand.</span></div>
+          <button type="button" class="linkbtn" data-modal="city">Request your city →</button>
         </div>
       </div>
     </div>
@@ -460,8 +507,8 @@
           <p>We track expiring cleaning contracts and rebids, government and institutional RFPs, newly completed commercial buildings, ownership turnovers, and tenant build-outs across 10 commercial cleaning verticals, filtered to the spaces your team actually wants.</p>
         </details>
         <details open>
-          <summary>How many companies per metro?</summary>
-          <p>Single Metro is capped at 10 founding companies in each metro, so your list is never shared with dozens of local competitors.</p>
+          <summary>How many companies per city?</summary>
+          <p>Single City is capped at 10 founding companies in each city, so your list is never shared with dozens of local competitors.</p>
         </details>
         <details open>
           <summary>Do I pay per user seat?</summary>
@@ -469,12 +516,29 @@
         </details>
         <details open>
           <summary>How does the 30-day free trial work?</summary>
-          <p>Single Metro starts with 30 days free, then $99/mo at the founding rate, locked for 12 months. Cancel anytime before the trial ends and you won't be charged. A founding spot is only taken after the first paid month.</p>
+          <p>Single City starts with 30 days free, then $99/mo at the founding rate, locked for 12 months. Cancel anytime before the trial ends and you won't be charged. A founding spot is only taken after the first paid month.</p>
         </details>
       </div>
     </div>
   </section>
 </main>
+
+
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalSub">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <div id="modalBody">
+      <h2 id="modalTitle"></h2>
+      <p class="modal-sub" id="modalSub"></p>
+      <form class="mform" id="modalForm" novalidate>
+        <div id="modalFields"></div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <p class="mstatus" id="modalStatus" role="alert"></p>
+        <button type="submit" class="btn btn-lg btn-green" id="modalSubmit">Submit</button>
+      </form>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap foot">
@@ -502,6 +566,179 @@
           select(n); n.focus(); e.preventDefault();
         }
       });
+    });
+  })();
+</script>
+
+<script>
+  (function(){
+    var FORMS = {
+      city: {
+        title: 'Request your city',
+        sub: 'Tell us where you work and we will let you know as soon as your city is covered.',
+        subject: 'Janitorial Radar - New City Request',
+        submit: 'Request My City',
+        fields: [
+          { name: 'Name', label: 'Name', type: 'text', required: true, autocomplete: 'name' },
+          { name: 'Work Email', label: 'Work Email', type: 'email', required: true, autocomplete: 'email' },
+          { name: 'City / County & State', label: 'City / County &amp; State', type: 'text', required: true, placeholder: 'Dallas, TX' },
+          { name: 'Company Name', label: 'Company Name', type: 'text', required: false, autocomplete: 'organization' }
+        ]
+      },
+      recap: {
+        title: 'Free Monthly Market Recap',
+        sub: 'Get a free monthly snapshot of commercial activity in your city.',
+        subject: 'Janitorial Radar - Free Monthly Market Recap Signup',
+        submit: 'Send Me the Recap',
+        fields: [
+          { name: 'Name', label: 'Name', type: 'text', required: true, autocomplete: 'name' },
+          { name: 'Work Email', label: 'Work Email', type: 'email', required: true, autocomplete: 'email' },
+          { name: 'City / County', label: 'City / County', type: 'select', required: true, options: ['Austin', 'Seattle', 'Denver', 'Miami / Miami-Dade', 'Orlando', 'Other'] },
+          { name: 'Other City / County', label: 'Which city or county?', type: 'text', required: false, placeholder: 'Dallas, TX', otherFor: 'City / County' }
+        ]
+      },
+      quote: {
+        title: 'Request a custom quote',
+        sub: 'Tell us about your coverage needs and we will put together a custom quote.',
+        subject: 'Janitorial Radar - Multi-State / Enterprise Quote Request',
+        submit: 'Request Custom Quote',
+        fields: [
+          { name: 'Name', label: 'Name', type: 'text', required: true, autocomplete: 'name' },
+          { name: 'Work Email', label: 'Work Email', type: 'email', required: true, autocomplete: 'email' },
+          { name: 'Company Name', label: 'Company Name', type: 'text', required: true, autocomplete: 'organization' },
+          { name: 'Target Cities / States & Notes', label: 'Target Cities / States &amp; Notes', type: 'textarea', required: true, placeholder: 'e.g. Texas and Florida, 3 branches' }
+        ]
+      }
+    };
+    var ENDPOINT = 'https://formsubmit.co/ajax/hello@janitorialradar.com';
+    var overlay = document.getElementById('modalOverlay');
+    var modal = overlay.querySelector('.modal');
+    var body = document.getElementById('modalBody');
+    var initialBody = body.innerHTML;
+    var lastFocus = null;
+    var current = null;
+
+    function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+    function fieldHtml(f, i){
+      var id = 'mf-' + i;
+      var req = f.required ? ' required' : '';
+      var opt = f.required ? '' : ' <span class="opt">(optional)</span>';
+      var ph = f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : '';
+      var ac = f.autocomplete ? ' autocomplete="' + f.autocomplete + '"' : '';
+      var control;
+      if (f.type === 'select') {
+        control = '<select id="' + id + '" data-name="' + esc(f.name) + '"' + req + '><option value="">Choose one</option>' +
+          f.options.map(function(o){ return '<option value="' + esc(o) + '">' + esc(o) + '</option>'; }).join('') + '</select>';
+      } else if (f.type === 'textarea') {
+        control = '<textarea id="' + id + '" data-name="' + esc(f.name) + '"' + req + ph + '></textarea>';
+      } else {
+        control = '<input type="' + f.type + '" id="' + id + '" data-name="' + esc(f.name) + '"' + req + ph + ac + '>';
+      }
+      var wrapAttrs = f.otherFor ? ' hidden data-other-for="' + esc(f.otherFor) + '"' : '';
+      return '<div class="mfield"' + wrapAttrs + '><label for="' + id + '">' + f.label + opt + '</label>' + control + '</div>';
+    }
+
+    function open(key, trigger){
+      current = FORMS[key];
+      if (!current) return;
+      lastFocus = trigger || document.activeElement;
+      body.innerHTML = initialBody;
+      document.getElementById('modalTitle').textContent = current.title;
+      document.getElementById('modalSub').textContent = current.sub;
+      document.getElementById('modalFields').innerHTML = current.fields.map(fieldHtml).join('');
+      document.getElementById('modalSubmit').textContent = current.submit;
+      var form = document.getElementById('modalForm');
+      form.addEventListener('submit', onSubmit);
+      var sel = form.querySelector('select');
+      if (sel) sel.addEventListener('change', function(){
+        var other = form.querySelector('[data-other-for]');
+        if (other) other.hidden = sel.value !== 'Other';
+      });
+      overlay.hidden = false;
+      document.body.classList.add('modal-open');
+      var first = form.querySelector('input:not([name="_honey"])');
+      if (first) setTimeout(function(){ first.focus(); }, 30);
+    }
+
+    function close(){
+      if (overlay.hidden) return;
+      overlay.hidden = true;
+      document.body.classList.remove('modal-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    function setStatus(html){ var s = document.getElementById('modalStatus'); if (s) s.innerHTML = html; }
+
+    function showSuccess(){
+      body.innerHTML =
+        '<div class="msuccess">' +
+        '<div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5 10 17.5 19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+        '<h2 id="modalTitle" tabindex="-1" style="outline:none">Got it!</h2>' +
+        '<p>We received your request and will follow up shortly.</p>' +
+        '<button type="button" class="btn btn-lg btn-green" id="modalDone">Done</button>' +
+        '</div>';
+      document.getElementById('modalDone').addEventListener('click', close);
+      document.getElementById('modalTitle').focus();
+    }
+
+    function onSubmit(e){
+      e.preventDefault();
+      var form = e.target;
+      var controls = Array.prototype.slice.call(form.querySelectorAll('[data-name]'));
+      var payload = { _subject: current.subject, _captcha: 'false', _template: 'table', _honey: form.querySelector('[name="_honey"]').value };
+      var missing = null;
+      controls.forEach(function(c){
+        var wrap = c.closest('.mfield');
+        var v = c.value.trim();
+        if (c.required && !v && !missing) missing = c;
+        if (c.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) && !missing) missing = c;
+        if (!(wrap && wrap.hidden)) payload[c.getAttribute('data-name')] = v;
+      });
+      if (missing) {
+        setStatus('Please fill in the required fields.');
+        missing.focus();
+        return;
+      }
+      var btn = document.getElementById('modalSubmit');
+      var label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      setStatus('');
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function(res){
+        if (!res.ok) throw new Error('bad status');
+        return res.json().catch(function(){ return {}; });
+      }).then(function(data){
+        if (data && (data.success === 'false' || data.success === false)) throw new Error('not accepted');
+        showSuccess();
+      }).catch(function(){
+        btn.disabled = false;
+        btn.textContent = label;
+        setStatus('Sorry, that did not go through. Please email us at <a href="mailto:hello@janitorialradar.com">hello@janitorialradar.com</a> and we will take care of it.');
+      });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-modal]'), function(el){
+      el.addEventListener('click', function(e){ e.preventDefault(); open(el.getAttribute('data-modal'), el); });
+    });
+    document.getElementById('modalClose').addEventListener('click', close);
+    overlay.addEventListener('mousedown', function(e){ if (e.target === overlay) close(); });
+    document.addEventListener('keydown', function(e){
+      if (overlay.hidden) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'Tab') {
+        var f = Array.prototype.filter.call(modal.querySelectorAll('button, input, select, textarea, a[href]'), function(x){
+          return !x.disabled && x.tabIndex !== -1 && x.offsetParent !== null;
+        });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+        else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+      }
     });
   })();
 </script>

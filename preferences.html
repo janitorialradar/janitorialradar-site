@@ -128,16 +128,16 @@ input:focus,textarea:focus{outline:2px solid #7ddecf;border-color:var(--teal)}
       </fieldset>
 
       <fieldset>
-        <legend>2. Target metro(s) or state</legend>
-        <p class="note" style="margin:4px 0 0">Check every metro on your plan. Statewide subscribers can check their state.</p>
+        <legend>2. Target city(s) or state</legend>
+        <p class="note" style="margin:4px 0 0">Check every city on your plan. Statewide subscribers can check their state.</p>
         <div class="radios">
-        <label><input type="checkbox" name="metro" value="Austin"> Austin</label>
-        <label><input type="checkbox" name="metro" value="Seattle"> Seattle</label>
-        <label><input type="checkbox" name="metro" value="Denver"> Denver</label>
-        <label><input type="checkbox" name="metro" value="Miami"> Miami</label>
-        <label><input type="checkbox" name="metro" value="Orlando"> Orlando</label>
-        <label><input type="checkbox" name="metro" value="Statewide (Texas)"> Statewide (Texas)</label>
-        <label><input type="checkbox" name="metro" value="Statewide (Florida)"> Statewide (Florida)</label>
+        <label><input type="checkbox" name="city" value="Austin"> Austin</label>
+        <label><input type="checkbox" name="city" value="Seattle"> Seattle</label>
+        <label><input type="checkbox" name="city" value="Denver"> Denver</label>
+        <label><input type="checkbox" name="city" value="Miami"> Miami</label>
+        <label><input type="checkbox" name="city" value="Orlando"> Orlando</label>
+        <label><input type="checkbox" name="city" value="Statewide (Texas)"> Statewide (Texas)</label>
+        <label><input type="checkbox" name="city" value="Statewide (Florida)"> Statewide (Florida)</label>
         </div>
       </fieldset>
 
@@ -159,17 +159,7 @@ input:focus,textarea:focus{outline:2px solid #7ddecf;border-color:var(--teal)}
       </fieldset>
 
       <fieldset>
-        <legend>4. Minimum target square footage</legend>
-        <div class="radios">
-        <label><input type="radio" name="size" value="Any" checked> Any</label>
-        <label><input type="radio" name="size" value="2,500+ sq ft"> 2,500+ sq ft</label>
-        <label><input type="radio" name="size" value="5,000+ sq ft"> 5,000+ sq ft</label>
-        <label><input type="radio" name="size" value="10,000+ sq ft"> 10,000+ sq ft</label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>5. Anything else? <span class="note" style="font-weight:500">(optional)</span></legend>
+        <legend>4. Anything else? <span class="note" style="font-weight:500">(optional)</span></legend>
         <label class="f"><span class="opt">Neighborhoods, building types, or leads you never want to see</span>
           <textarea id="notes" name="notes" rows="3"></textarea>
         </label>
@@ -209,12 +199,11 @@ input:focus,textarea:focus{outline:2px solid #7ddecf;border-color:var(--teal)}
   function setStatus(msg, err){ status.textContent = msg; status.className = err ? 'err' : ''; }
   function collect(){
     var company = val('company'), email = val('email');
-    var metros = checked('metro'), verticals = checked('vertical');
-    var size = (form.querySelector('input[name="size"]:checked') || {}).value || 'Any';
+    var cities = checked('city'), verticals = checked('vertical');
     var problems = [];
     if (!company) problems.push('company name');
     if (!email || email.indexOf('@') < 1) problems.push('a valid primary contact email');
-    if (!metros.length) problems.push('at least one metro or state');
+    if (!cities.length) problems.push('at least one city or state');
     if (!verticals.length) problems.push('at least one vertical');
     if (problems.length){ setStatus('Please add ' + problems.join(', ') + '.', true); return null; }
     var lines = [
@@ -223,11 +212,10 @@ input:focus,textarea:focus{outline:2px solid #7ddecf;border-color:var(--teal)}
       'Company name: ' + company,
       'Primary contact email: ' + email,
       'Additional team emails: ' + (val('team') || 'None'),
-      'Target metro(s) / state: ' + metros.join(', '),
+      'Target city(s) / state: ' + cities.join(', '),
       'Verticals:',
     ];
     verticals.forEach(function(v){ lines.push('- ' + v); });
-    lines.push('Minimum target square footage: ' + size);
     lines.push('Notes: ' + (val('notes') || 'None'));
     return { company: company, text: lines.join('\n') };
   }
