@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Subscriber Preferences | Janitorial Radar</title>
+<style>
+
+:root{--ink:#102033;--muted:#5c6b7a;--line:#e4eaf0;--bg:#f6f8fb;--card:#fff;--navy:#0c2340;--teal:#0f7a6c;--teal2:#e7f5f2;--amber:#b86e00;--gold:#fff6e8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+a{color:var(--teal)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.02em;color:var(--navy);text-decoration:none;font-size:18px}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--navy);display:grid;place-items:center}
+.nav a.quiet{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;border:0;border-radius:10px;padding:12px 18px;font-weight:700;font-size:15px;cursor:pointer}
+.btn.small{padding:9px 14px;font-size:14px}
+.hero{background:linear-gradient(180deg,#f4f8fb 0%,#fff 100%);padding:64px 0 36px}
+.kicker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfe3de;background:var(--teal2);color:#0c5c52;border-radius:999px;padding:5px 10px;font-size:13px;font-weight:650}
+.badge.navy{background:#eef3f8;border-color:#d5e0ea;color:var(--navy)}
+h1{font-size:46px;line-height:1.08;letter-spacing:-.035em;margin:0 0 16px;color:var(--navy);max-width:860px}
+.lead{font-size:19px;color:#3d4d5c;max-width:740px;margin:0 0 24px}
+.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.note{color:var(--muted);font-size:14px}
+section{padding:56px 0}
+h2{font-size:30px;letter-spacing:-.03em;margin:0 0 8px;color:var(--navy)}
+.sub{color:var(--muted);margin:0 0 22px;max-width:720px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;color:var(--navy)}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid[hidden]{display:none}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;background:#fff;box-shadow:0 1px 0 rgba(16,32,51,.02)}
+.cardtop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.score{background:var(--navy);color:#fff;border-radius:8px;padding:4px 8px;font-weight:750;font-size:13px;white-space:nowrap}
+.signal{font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
+.card h3{margin:6px 0 8px;font-size:18px;letter-spacing:-.02em}
+.meta{margin:0;padding:0;list-style:none;color:#334454;font-size:14px}
+.meta li{margin:3px 0}
+.meta b{color:var(--navy)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.plan{background:var(--navy);color:#fff;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:8px}
+.plan.state{background:#12324f}
+.plan .badge{align-self:flex-start}
+@media (max-width:800px){.plans,.grid,.checks{grid-template-columns:1fr}.plan{padding:22px}}
+.plan h2,.plan p{color:#fff}
+.price{font-size:42px;font-weight:780;letter-spacing:-.04em;margin:8px 0}
+.price span{font-size:16px;font-weight:600;color:#c9d6e4}
+.plan ul{margin:12px 0 0;padding:0;list-style:none}
+.plan li{padding:8px 0;border-top:1px solid rgba(255,255,255,.12);color:#e7eef6}
+.plan li:before{content:"✓ ";color:#7ddecf;font-weight:800}
+.picker{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 16px;margin-top:12px}
+.checks label{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.attest{border:1px solid #f0d7b0;background:var(--gold);border-radius:16px;padding:20px}
+.attest ol{margin:8px 0 12px;padding-left:20px}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:700;color:var(--navy)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px}
+.previewbar{background:#102033;color:#d7e2ee;font-size:13px;text-align:center;padding:7px 12px}
+@media(max-width:800px){h1{font-size:34px}.grid,.plan,.checks{grid-template-columns:1fr}}
+
+.form{max-width:860px}
+fieldset{border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;margin:0 0 16px;background:var(--bg)}
+legend{font-weight:750;color:var(--navy);padding:0 6px;font-size:16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fields .full{grid-column:1/-1}
+label.f{display:block;font-size:14px;font-weight:650;color:var(--navy)}
+label.f span.opt{font-weight:500;color:var(--muted)}
+input[type=text],input[type=email],textarea{display:block;width:100%;margin-top:6px;border:1px solid #cfd9e3;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid #7ddecf;border-color:var(--teal)}
+.checks label{cursor:pointer}
+.checks input,.radios input{margin-top:3px;accent-color:var(--teal)}
+.radios{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.radios label{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;cursor:pointer}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid #cfd9e3}
+#status{margin:14px 0 0;font-size:14px;color:#0c5c52;font-weight:650}
+#status.err{color:#9a3412}
+#fallback{margin-top:14px}
+#fallback textarea{min-height:220px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+@media(max-width:700px){.fields{grid-template-columns:1fr}.nav nav .quiet{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#7ddecf" stroke-width="1.6"/><circle cx="12" cy="12" r="4.5" stroke="#7ddecf" stroke-width="1.6"/><path d="M12 12 L19 6" stroke="#fff" stroke-width="1.6"/></svg></span>Janitorial Radar</a>
+    <nav>
+      <a class="quiet" href="index.html#samples">Sample leads</a>
+      <a class="quiet" href="index.html#plan">Plan</a>
+      <a class="quiet" href="index.html#faq">FAQ</a>
+      <a class="btn small" href="index.html#plan">Start your 30-day free trial</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="padding:44px 0 20px">
+  <div class="wrap">
+    <div class="kicker"><span class="badge">Takes about 60 seconds</span><span class="badge navy">Whole team included</span></div>
+    <h1 style="font-size:38px">Subscriber preferences</h1>
+    <p class="lead">Tell us your territory and the commercial cleaning work you want. We use this to tailor your Tuesday digest to your exact verticals. You can update it anytime by sending it again.</p>
+  </div>
+</section>
+
+<section style="padding-top:8px">
+  <div class="wrap">
+    <form id="prefs" class="form" novalidate>
+      <fieldset>
+        <legend>1. Your company</legend>
+        <div class="fields">
+          <label class="f">Company name
+            <input type="text" id="company" name="company" autocomplete="organization" required>
+          </label>
+          <label class="f">Primary contact email
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </label>
+          <label class="f full">Additional team emails <span class="opt">(optional, separated by commas; everyone at your company is included)</span>
+            <input type="text" id="team" name="team" placeholder="ops@example.com, sales@example.com">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Target metro(s) or state</legend>
+        <p class="note" style="margin:4px 0 0">Check every metro on your plan. Statewide subscribers can check their state.</p>
+        <div class="radios">
+        <label><input type="checkbox" name="metro" value="Austin"> Austin</label>
+        <label><input type="checkbox" name="metro" value="Seattle"> Seattle</label>
+        <label><input type="checkbox" name="metro" value="Denver"> Denver</label>
+        <label><input type="checkbox" name="metro" value="Miami"> Miami</label>
+        <label><input type="checkbox" name="metro" value="Orlando"> Orlando</label>
+        <label><input type="checkbox" name="metro" value="Statewide (Texas)"> Statewide (Texas)</label>
+        <label><input type="checkbox" name="metro" value="Statewide (Florida)"> Statewide (Florida)</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Commercial cleaning verticals</legend>
+        <p class="note" style="margin:4px 0 0">Check all that apply.</p>
+        <div class="checks">
+          <label><input type="checkbox" name="vertical" value="Office &amp; Corporate"> Office &amp; Corporate</label>
+          <label><input type="checkbox" name="vertical" value="Medical / Dental / Healthcare"> Medical / Dental / Healthcare</label>
+          <label><input type="checkbox" name="vertical" value="Retail &amp; Showrooms"> Retail &amp; Showrooms</label>
+          <label><input type="checkbox" name="vertical" value="Restaurants &amp; Food Service"> Restaurants &amp; Food Service</label>
+          <label><input type="checkbox" name="vertical" value="Industrial / Warehouse / Logistics"> Industrial / Warehouse / Logistics</label>
+          <label><input type="checkbox" name="vertical" value="Fitness &amp; Wellness"> Fitness &amp; Wellness</label>
+          <label><input type="checkbox" name="vertical" value="Schools / Childcare / Daycare"> Schools / Childcare / Daycare</label>
+          <label><input type="checkbox" name="vertical" value="Religious &amp; Community Facilities"> Religious &amp; Community Facilities</label>
+          <label><input type="checkbox" name="vertical" value="Post-Construction / Tenant Improvement Final Clean"> Post-Construction / Tenant Improvement Final Clean</label>
+          <label><input type="checkbox" name="vertical" value="Multi-Family Common Areas / HOA"> Multi-Family Common Areas / HOA</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Minimum target square footage</legend>
+        <div class="radios">
+        <label><input type="radio" name="size" value="Any" checked> Any</label>
+        <label><input type="radio" name="size" value="2,500+ sq ft"> 2,500+ sq ft</label>
+        <label><input type="radio" name="size" value="5,000+ sq ft"> 5,000+ sq ft</label>
+        <label><input type="radio" name="size" value="10,000+ sq ft"> 10,000+ sq ft</label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Anything else? <span class="note" style="font-weight:500">(optional)</span></legend>
+        <label class="f"><span class="opt">Neighborhoods, building types, or leads you never want to see</span>
+          <textarea id="notes" name="notes" rows="3"></textarea>
+        </label>
+      </fieldset>
+
+      <div class="actions">
+        <button class="btn" type="submit">Submit Preferences by Email</button>
+        <button class="btn ghost" type="button" id="copy">Copy Preferences</button>
+      </div>
+      <p class="note" style="margin-top:10px">Submitting opens a pre-filled email to <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a>. If your email app does not open, use Copy Preferences and paste it into an email to support@janitorialradar.com.</p>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div id="fallback" hidden>
+        <label class="f">Your preferences
+          <textarea id="fallbackText" readonly></textarea>
+        </label>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong style="color:#102033">Janitorial Radar</strong><br>
+    <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a> · <a href="mailto:hello@janitorialradar.com">hello@janitorialradar.com</a><br>
+    605 West 9th Street #1309, Austin, TX 78701<br>
+    <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · <a href="preferences.html">Subscriber Preferences</a><br>
+  </div>
+</footer>
+<script>
+(function(){
+  var form = document.getElementById('prefs');
+  var status = document.getElementById('status');
+  function checked(name){
+    return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function(i){ return i.value; });
+  }
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function setStatus(msg, err){ status.textContent = msg; status.className = err ? 'err' : ''; }
+  function collect(){
+    var company = val('company'), email = val('email');
+    var metros = checked('metro'), verticals = checked('vertical');
+    var size = (form.querySelector('input[name="size"]:checked') || {}).value || 'Any';
+    var problems = [];
+    if (!company) problems.push('company name');
+    if (!email || email.indexOf('@') < 1) problems.push('a valid primary contact email');
+    if (!metros.length) problems.push('at least one metro or state');
+    if (!verticals.length) problems.push('at least one vertical');
+    if (problems.length){ setStatus('Please add ' + problems.join(', ') + '.', true); return null; }
+    var lines = [
+      'Janitorial Radar subscriber preferences',
+      '',
+      'Company name: ' + company,
+      'Primary contact email: ' + email,
+      'Additional team emails: ' + (val('team') || 'None'),
+      'Target metro(s) / state: ' + metros.join(', '),
+      'Verticals:',
+    ];
+    verticals.forEach(function(v){ lines.push('- ' + v); });
+    lines.push('Minimum target square footage: ' + size);
+    lines.push('Notes: ' + (val('notes') || 'None'));
+    return { company: company, text: lines.join('\n') };
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var data = collect();
+    if (!data) return;
+    var subject = 'Janitorial Radar Preferences - ' + data.company;
+    window.location.href = 'mailto:support@janitorialradar.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(data.text);
+    setStatus('Opening your email app. If nothing opens, click Copy Preferences and email it to support@janitorialradar.com.', false);
+  });
+  document.getElementById('copy').addEventListener('click', function(){
+    var data = collect();
+    if (!data) return;
+    var box = document.getElementById('fallback');
+    var ta = document.getElementById('fallbackText');
+    box.hidden = false;
+    ta.value = data.text;
+    function fallbackCopy(){
+      ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      setStatus(ok ? 'Copied. Paste it into an email to support@janitorialradar.com.' : 'Select the text below and copy it, then email it to support@janitorialradar.com.', !ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(data.text).then(function(){
+        setStatus('Copied. Paste it into an email to support@janitorialradar.com.', false);
+      }, fallbackCopy);
+    } else { fallbackCopy(); }
+  });
+})();
+</script>
+</body>
+</html>
