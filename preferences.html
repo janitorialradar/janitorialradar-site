@@ -223,6 +223,14 @@ input[type=text],input[type=email],textarea,select{font-size:16px;font-weight:50
           <label class="f">Company name
             <input type="text" id="company" name="company" autocomplete="organization" required>
           </label>
+          <label class="f">Company size
+            <select id="size" name="company_size" required>
+              <option value="">Choose your crew size</option>
+              <option value="Small crew (1 to 10 cleaners)">Small crew (1 to 10 cleaners)</option>
+              <option value="Mid-size team (11 to 50 cleaners)">Mid-size team (11 to 50 cleaners)</option>
+              <option value="Large / enterprise (50+ cleaners)">Large / enterprise (50+ cleaners)</option>
+            </select>
+          </label>
           <label class="f">Primary contact email <span class="opt" id="emailHint">(use the email you subscribe with)</span>
             <input type="email" id="email" name="email" autocomplete="email" required>
           </label>
@@ -446,6 +454,7 @@ input[type=text],input[type=email],textarea,select{font-size:16px;font-weight:50
     });
     if (custom && !target) need('your coverage', $('multiText'));
     if (!company) need('your company name', $('company'));
+    if (!val('size')) need('your company size', $('size'));
     if (!EMAIL_RE.test(email)) need('a valid primary contact email', $('email'));
     if (team.some(function(t){ return !EMAIL_RE.test(t); })) need('valid team emails separated by commas', $('team'));
     if (!buildings.length) need('at least one building type', form.querySelector('input[name="building"]'));
@@ -468,6 +477,7 @@ input[type=text],input[type=email],textarea,select{font-size:16px;font-weight:50
         'Submission type': plan ? 'Step 1 of 2 onboarding (before checkout)' : (done ? 'Preferences update (after checkout)' : 'Preferences update (returning customer)'),
         'Plan': planLabel,
         'Company name': company,
+        'Company size': val('size'),
         'Primary contact email': email,
         'Additional team emails': team.join(', ') || 'None',
         'Target cities': target,
