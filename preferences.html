@@ -94,6 +94,51 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
 .redirectbox p{margin:0 0 8px;color:var(--green-dark);font-weight:600}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .btn[disabled]{opacity:.65;cursor:default}
+
+fieldset{min-width:0}
+input[type=text],input[type=email],textarea,select{font-size:16px;font-weight:500}
+.btn{font-family:inherit}
+#pageTitle{font-size:38px}
+.planbanner{padding:16px 18px}
+.switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 14px;padding:5px;background:#fff;border:1px solid var(--green-line);border-radius:12px}
+.switch label{position:relative;display:block;text-align:center;padding:8px 6px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:600;color:var(--navy-2);line-height:1.3}
+.switch label small{display:block;font-size:12.5px;font-weight:500;color:var(--body)}
+.switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.switch label:hover{background:var(--green-soft)}
+.switch label:has(input:checked){background:var(--navy);color:#fff}
+.switch label:has(input:checked) small{color:#D5DEE7}
+.switch label:has(input:focus-visible){outline:2px solid var(--green);outline-offset:1px}
+.planbanner .note{margin-top:4px}
+.included{margin:12px 0 0;padding:12px 14px;background:var(--linen);border:1px solid var(--line);border-radius:10px;font-size:14.5px;color:var(--navy-2)}
+.included button{appearance:none;border:0;background:none;padding:6px 0;font:inherit;font-weight:600;color:var(--green-dark);text-decoration:underline;cursor:pointer}
+.market-help{margin:12px 0 0}
+.newbuyer{margin:0 0 8px;font-size:15px;color:var(--body)}
+@media(max-width:700px){
+  .wrap{padding:0 18px}
+  .hero{padding:24px 0 12px!important}
+  #pageTitle{font-size:30px}
+  .lead{font-size:16.5px;margin-bottom:18px}
+  .kicker{margin-bottom:12px}
+  fieldset{padding:14px 14px 16px}
+  .planbanner{padding:12px}
+  .switch{gap:3px;padding:4px}
+  .switch label{font-size:13px;padding:8px 3px;display:flex;flex-direction:column;justify-content:center}
+  .actions .btn{width:100%}
+}
+.hero{padding:32px 0 16px!important}
+.fields{align-items:end}
+.planbanner .pb-detail{font-size:15px}
+@media(max-width:700px){.hero{padding:20px 0 8px!important}#pageTitle{font-size:28px;margin-bottom:10px}.lead{font-size:16px;margin-bottom:14px}.steppill{margin-bottom:10px}}
+.switch{grid-template-columns:repeat(4,minmax(0,1fr))}
+.switch label{display:flex;flex-direction:column;justify-content:center}
+.citygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.citygrid.one{grid-template-columns:1fr}.citygrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.citygrid select{min-width:0}
+.legacy{margin:0 0 12px;padding:10px 12px;background:#fff;border:1px solid var(--green-line);border-radius:10px;font-size:14.5px;color:var(--navy-2)}
+.billing{margin:22px 0 14px;padding:14px 16px;background:#fff;border:1px solid var(--green-line);border-left:4px solid var(--green);border-radius:12px;font-size:15px;color:var(--navy)}
+.billing b{display:block;margin-bottom:2px}
+.billing p{margin:0}
+@media(max-width:700px){.switch{grid-template-columns:repeat(2,minmax(0,1fr))}.citygrid,.citygrid.three{grid-template-columns:1fr}.citygrid{gap:10px}.checkout-mode #pageLead{display:none}.checkout-mode .planbanner .note{font-size:13px}}
 </style>
 </head>
 <body>
@@ -118,10 +163,18 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
     </div>
     <div id="stepPill" class="steppill" hidden>Step 1 of 2 &middot; Set up your lead preferences</div>
     <div class="kicker" id="kickerRow"><span class="badge">Takes about 60 seconds</span><span class="badge navy">Whole team included</span></div>
-    <h1 style="font-size:38px" id="pageTitle">Update your lead preferences</h1>
-    <p class="lead" id="pageLead">Tell us your territory, the building types you clean, and the services you offer. We use this to tailor your leads. You can update it anytime by sending it again.</p>
+    <h1 id="pageTitle">Update your lead preferences</h1>
+    <p class="lead" id="pageLead">Tell us your cities, the building types you clean, and the services you offer. We use this to tailor your leads. You can update it anytime by sending it again.</p>
+    <p class="newbuyer" id="newBuyer" hidden>New to Janitorial Radar? <a href="preferences.html?plan=single">Start a new plan</a> or <a href="index.html#pricing">compare plans</a>.</p>
     <div id="planBanner" class="planbanner" hidden>
-      <div class="pb-name" id="planName"></div>
+      <p class="legacy" id="legacyNote" hidden>We replaced our old one-state plan with Multi-City Pro, so you can now mix cities across states and get same-day alerts.</p>
+<div class="switch" role="radiogroup" aria-label="Choose your plan">
+<label><input type="radio" name="planswitch" value="single">Single City <small>($99/mo)</small></label>
+<label><input type="radio" name="planswitch" value="pro">Single City Pro <small>($149/mo)</small></label>
+<label><input type="radio" name="planswitch" value="multi-3">3 Cities Pro <small>($249/mo)</small></label>
+<label><input type="radio" name="planswitch" value="multi-5">5 Cities Pro <small>($349/mo)</small></label>
+</div>
+<div class="pb-name" id="planName"></div>
       <div class="pb-detail" id="planDetail"></div>
       <div class="note">Next: Step 2 of 2 is secure checkout with Stripe. Your introductory discount is applied automatically.</div>
     </div>
@@ -132,20 +185,40 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
   <div class="wrap">
     <form id="prefs" class="form" novalidate>
       <fieldset id="planField" hidden>
-        <legend>Your plan <span class="note" style="font-weight:500">(optional)</span></legend>
-        <label class="f">Which plan are you on?
-          <select id="planSelect" name="plan">
-            <option value="">Choose one (optional)</option>
-            <option value="Single City">Single City</option>
-            <option value="Single City Pro">Single City Pro</option>
-            <option value="Statewide">Statewide</option>
-            <option value="Multi-State / Enterprise">Multi-State / Enterprise</option>
-          </select>
-        </label>
+        <legend>Your plan</legend>
+        <label class="f" for="planSelect">Which plan are you on?</label>
+        <select id="planSelect" name="plan" required>
+          <option value="">Choose your plan</option>
+          <option value="single">Single City</option>
+          <option value="pro">Single City Pro</option>
+          <option value="multi-3">Multi-City Pro (3 Cities)</option>
+          <option value="multi-5">Multi-City Pro (5 Cities)</option>
+          <option value="enterprise">Enterprise (6+ Cities)</option>
+        </select>
+      </fieldset>
+
+      <fieldset id="marketField">
+        <legend id="marketLegend">1. Your coverage</legend>
+        <p class="note" id="marketWait" style="margin:4px 0 0">Choose your plan above first.</p>
+        <div id="cityBox" hidden>
+          <div class="citygrid one" id="cityGrid">
+            <div class="cityslot" hidden><label class="f" for="city1">Choose one city</label><select id="city1" name="city1" disabled><option value="">Select a city</option><optgroup label="Texas"><option value="Austin, TX">Austin, TX</option><option value="Dallas, TX">Dallas, TX</option><option value="Houston, TX">Houston, TX</option><option value="San Antonio, TX">San Antonio, TX</option></optgroup><optgroup label="Florida"><option value="Miami / Miami-Dade, FL">Miami / Miami-Dade, FL</option><option value="Orlando, FL">Orlando, FL</option><option value="Tampa, FL">Tampa, FL</option></optgroup><optgroup label="Washington"><option value="Seattle, WA">Seattle, WA</option></optgroup><optgroup label="Colorado"><option value="Denver, CO">Denver, CO</option></optgroup></select></div>
+            <div class="cityslot" hidden><label class="f" for="city2">City 2</label><select id="city2" name="city2" disabled><option value="">Select a city</option><optgroup label="Texas"><option value="Austin, TX">Austin, TX</option><option value="Dallas, TX">Dallas, TX</option><option value="Houston, TX">Houston, TX</option><option value="San Antonio, TX">San Antonio, TX</option></optgroup><optgroup label="Florida"><option value="Miami / Miami-Dade, FL">Miami / Miami-Dade, FL</option><option value="Orlando, FL">Orlando, FL</option><option value="Tampa, FL">Tampa, FL</option></optgroup><optgroup label="Washington"><option value="Seattle, WA">Seattle, WA</option></optgroup><optgroup label="Colorado"><option value="Denver, CO">Denver, CO</option></optgroup></select></div>
+            <div class="cityslot" hidden><label class="f" for="city3">City 3</label><select id="city3" name="city3" disabled><option value="">Select a city</option><optgroup label="Texas"><option value="Austin, TX">Austin, TX</option><option value="Dallas, TX">Dallas, TX</option><option value="Houston, TX">Houston, TX</option><option value="San Antonio, TX">San Antonio, TX</option></optgroup><optgroup label="Florida"><option value="Miami / Miami-Dade, FL">Miami / Miami-Dade, FL</option><option value="Orlando, FL">Orlando, FL</option><option value="Tampa, FL">Tampa, FL</option></optgroup><optgroup label="Washington"><option value="Seattle, WA">Seattle, WA</option></optgroup><optgroup label="Colorado"><option value="Denver, CO">Denver, CO</option></optgroup></select></div>
+            <div class="cityslot" hidden><label class="f" for="city4">City 4</label><select id="city4" name="city4" disabled><option value="">Select a city</option><optgroup label="Texas"><option value="Austin, TX">Austin, TX</option><option value="Dallas, TX">Dallas, TX</option><option value="Houston, TX">Houston, TX</option><option value="San Antonio, TX">San Antonio, TX</option></optgroup><optgroup label="Florida"><option value="Miami / Miami-Dade, FL">Miami / Miami-Dade, FL</option><option value="Orlando, FL">Orlando, FL</option><option value="Tampa, FL">Tampa, FL</option></optgroup><optgroup label="Washington"><option value="Seattle, WA">Seattle, WA</option></optgroup><optgroup label="Colorado"><option value="Denver, CO">Denver, CO</option></optgroup></select></div>
+            <div class="cityslot" hidden><label class="f" for="city5">City 5</label><select id="city5" name="city5" disabled><option value="">Select a city</option><optgroup label="Texas"><option value="Austin, TX">Austin, TX</option><option value="Dallas, TX">Dallas, TX</option><option value="Houston, TX">Houston, TX</option><option value="San Antonio, TX">San Antonio, TX</option></optgroup><optgroup label="Florida"><option value="Miami / Miami-Dade, FL">Miami / Miami-Dade, FL</option><option value="Orlando, FL">Orlando, FL</option><option value="Tampa, FL">Tampa, FL</option></optgroup><optgroup label="Washington"><option value="Seattle, WA">Seattle, WA</option></optgroup><optgroup label="Colorado"><option value="Denver, CO">Denver, CO</option></optgroup></select></div>
+          </div>
+          <p class="note market-help" id="cityHelp" aria-live="polite"></p>
+        </div>
+        <div id="multiBox" hidden>
+          <label class="f" for="multiText">Cities and states on your plan</label>
+          <input type="text" id="multiText" name="multi" placeholder="e.g. Dallas, Houston, Miami, Tampa, Orlando, Denver" disabled>
+        </div>
+        <p class="note market-help" id="quoteHelp" hidden>Need 6 or more cities? <a href="index.html#quote">Request a custom quote</a>.</p>
       </fieldset>
 
       <fieldset>
-        <legend>1. Your company</legend>
+        <legend>2. Your company</legend>
         <div class="fields">
           <label class="f">Company name
             <input type="text" id="company" name="company" autocomplete="organization" required>
@@ -156,27 +229,6 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
           <label class="f full">Additional team emails <span class="opt">(optional, separated by commas; everyone at your company is included)</span>
             <input type="text" id="team" name="team" placeholder="ops@example.com, sales@example.com">
           </label>
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>2. Target city or state</legend>
-        <p class="note" style="margin:4px 0 0">Check every city on your plan. Statewide subscribers can check their state.</p>
-        <div class="radios">
-        <label><input type="checkbox" name="city" value="Austin, TX"> Austin, TX</label>
-        <label><input type="checkbox" name="city" value="Dallas, TX"> Dallas, TX</label>
-        <label><input type="checkbox" name="city" value="Houston, TX"> Houston, TX</label>
-        <label><input type="checkbox" name="city" value="San Antonio, TX"> San Antonio, TX</label>
-        <label><input type="checkbox" name="city" value="Miami / Miami-Dade, FL"> Miami / Miami-Dade, FL</label>
-        <label><input type="checkbox" name="city" value="Orlando, FL"> Orlando, FL</label>
-        <label><input type="checkbox" name="city" value="Tampa, FL"> Tampa, FL</label>
-        <label><input type="checkbox" name="city" value="Seattle, WA"> Seattle, WA</label>
-        <label><input type="checkbox" name="city" value="Denver, CO"> Denver, CO</label>
-        <label><input type="checkbox" name="city" value="Statewide (Texas)"> Statewide (Texas): Austin, Dallas, Houston, San Antonio</label>
-        <label><input type="checkbox" name="city" value="Statewide (Florida)"> Statewide (Florida): Miami, Orlando, Tampa</label>
-        <label><input type="checkbox" name="city" value="Statewide (Colorado)"> Statewide (Colorado): Denver, more cities expanding</label>
-        <label><input type="checkbox" name="city" value="Statewide (Washington)"> Statewide (Washington): Seattle, more cities expanding</label>
-        <label><input type="checkbox" name="city" value="Other / Multi-State"> Other / Multi-State</label>
         </div>
       </fieldset>
 
@@ -228,13 +280,14 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
 
       <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="honey" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 
+      <div class="billing" id="billing" aria-live="polite" hidden><b id="billingName"></b><p id="billingTerms"></p></div>
       <div class="actions">
-        <button class="btn" type="submit" id="submitBtn">Save Preferences</button>
+        <button class="btn" type="submit" id="submitBtn" aria-describedby="billingTerms">Save Preferences</button>
       </div>
       <p class="note" style="margin-top:10px" id="submitNote">Your preferences are sent straight to our team. Questions? Email <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a>.</p>
       <p id="status" role="status" aria-live="polite"></p>
       <div id="redirectBox" class="redirectbox" hidden>
-        <p>Preferences saved! Taking you to secure Stripe checkout...</p>
+        <p id="redirectMsg">Preferences saved! Taking you to secure Stripe checkout...</p>
         <p class="note">If you are not redirected automatically, <a id="manualLink" href="#">continue to secure checkout</a>.</p>
       </div>
       <div id="savedBox" class="redirectbox" hidden>
@@ -250,61 +303,161 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
     <strong style="color:#fff">Janitorial Radar</strong><br>
     <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a> · <a href="mailto:hello@janitorialradar.com">hello@janitorialradar.com</a><br>
     605 West 9th Street #1309, Austin, TX 78701<br>
-    <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · <a href="preferences.html">Subscriber Preferences</a> · <a href="https://billing.stripe.com/p/login/aFafZigpre6Y0bG47w2wU00" target="_blank" rel="noopener noreferrer">Manage Subscription</a><br>
+    <a href="terms.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a> · <a href="preferences.html">Update Preferences</a> · <a href="https://billing.stripe.com/p/login/aFafZigpre6Y0bG47w2wU00" target="_blank" rel="noopener noreferrer">Manage Subscription</a><br>
   </div>
 </footer>
 <script>
 (function(){
   var ENDPOINT = 'https://api.web3forms.com/submit';
   var PLANS = {
-    'single-city': { name: 'Single City', detail: '$99/mo intro · 30-day free trial', checkout: 'https://buy.stripe.com/aFafZigpre6Y0bG47w2wU00?prefilled_promo_code=INTRO99' },
-    'pro': { name: 'Single City Pro', detail: '$149/mo intro · Same-day alerts + weekly rollup', checkout: 'https://buy.stripe.com/bJeeVe4GJ9QI2jO6fE2wU02?prefilled_promo_code=INTROPRO' },
-    'statewide': { name: 'Statewide', detail: '$299/mo intro · Texas (4 cities), Florida (3 cities), Washington, or Colorado', checkout: 'https://buy.stripe.com/00wcN62yBbYQ4rW9rQ2wU01?prefilled_promo_code=INTROSTATE' }
+    'single': { name: 'Single City', n: 1, detail: '$99/mo intro · Weekly digest for 1 city. Starts with a 30-day free trial.', terms: '30-day free trial (card required at Stripe), then $99/mo for 12 months, then $199/mo. Cancel online anytime.', checkout: 'https://buy.stripe.com/aFafZigpre6Y0bG47w2wU00?prefilled_promo_code=INTRO99' },
+    'pro': { name: 'Single City Pro', n: 1, detail: '$149/mo intro · Same-day alerts + weekly digest for 1 city. Billed from signup, no free trial.', terms: '$149/mo for 12 months, then $249/mo. Billed at signup, cancel online anytime.', checkout: 'https://buy.stripe.com/bJeeVe4GJ9QI2jO6fE2wU02?prefilled_promo_code=INTROPRO' },
+    'multi-3': { name: 'Multi-City Pro (3 Cities)', n: 3, detail: '$249/mo intro · Same-day alerts + weekly digest for any 3 cities. Billed from signup, no free trial.', terms: '$249/mo for 12 months, then $399/mo. Billed at signup, cancel online anytime.', checkout: 'https://buy.stripe.com/28E7sM1ux5As7E89rQ2wU03?prefilled_promo_code=INTRO3CITY' },
+    'multi-5': { name: 'Multi-City Pro (5 Cities)', n: 5, detail: '$349/mo intro · Same-day alerts + weekly digest for any 5 cities. Billed from signup, no free trial.', terms: '$349/mo for 12 months, then $549/mo. Billed at signup, cancel online anytime.', checkout: 'https://buy.stripe.com/5kQ3cw0qt8ME5w00Vk2wU04?prefilled_promo_code=INTRO5CITY' }
   };
+  var ALIASES = { 'single-city': 'single', 'single-city-pro': 'pro', 'statewide': 'multi-3' };
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function $(id){ return document.getElementById(id); }
+  function each(list, fn){ Array.prototype.forEach.call(list, fn); }
   var params = new URLSearchParams(window.location.search);
   var planKey = (params.get('plan') || '').toLowerCase();
-  var plan = PLANS[planKey] || null;
+  var legacy = planKey === 'statewide';
+  if (ALIASES.hasOwnProperty(planKey)) planKey = ALIASES[planKey];
   var done = params.get('done') === '1';
-  var form = document.getElementById('prefs');
-  var status = document.getElementById('status');
-  var submitBtn = document.getElementById('submitBtn');
+  var plan = (!done && PLANS.hasOwnProperty(planKey)) ? PLANS[planKey] : null;
+  var count = 0, custom = false;
+  var form = $('prefs'), status = $('status'), submitBtn = $('submitBtn');
+  var submitLabel = 'Save Preferences';
+  var sels = [1, 2, 3, 4, 5].map(function(i){ return $('city' + i); });
+  function slug(v){ return v.split(/[,\/]/)[0].trim().toLowerCase().replace(/ /g, '-'); }
+  function active(){ return sels.slice(0, count); }
 
-  if (done) {
-    document.getElementById('doneBox').hidden = false;
-    document.getElementById('pageTitle').textContent = 'Update your lead preferences';
-    document.getElementById('planField').hidden = false;
-  } else if (plan) {
-    document.getElementById('stepPill').hidden = false;
-    document.getElementById('planBanner').hidden = false;
-    document.getElementById('planName').textContent = plan.name;
-    document.getElementById('planDetail').textContent = plan.detail;
-    document.getElementById('pageTitle').textContent = 'Set up your lead preferences';
-    document.getElementById('pageLead').textContent = 'Tell us your territory, the building types you clean, and the services you offer. We use this to tailor your leads. Then continue to secure checkout.';
-    document.getElementById('emailHint').textContent = '(this email will be filled in at checkout)';
-    submitBtn.textContent = 'Continue to Checkout \u2192';
-    document.getElementById('submitNote').textContent = 'Step 2 of 2 is secure checkout with Stripe. Questions? Email support@janitorialradar.com.';
+  var want = (params.get('city') || '').toLowerCase();
+  if (want && !done) each(sels[0].options, function(o){ if (o.value && slug(o.value) === want) sels[0].value = o.value; });
+
+  function syncCities(){
+    var a = active(), seen = {};
+    a.forEach(function(s){ if (s.value && seen[s.value]) s.value = ''; if (s.value) seen[s.value] = s; });
+    a.forEach(function(s){
+      each(s.options, function(o){
+        if (!o.value) return;
+        var taken = !!seen[o.value] && seen[o.value] !== s;
+        o.disabled = taken;
+        o.textContent = taken ? o.value + ' (already chosen)' : o.value;
+      });
+    });
+    var picked = a.filter(function(s){ return s.value; }).length;
+    $('cityHelp').textContent = count === 1 ? 'Your plan covers this one city and its surrounding area.' :
+      picked + ' of ' + count + ' cities chosen. Mix and match across Texas, Florida, Washington, and Colorado. Each city includes its surrounding area.';
+  }
+  sels.forEach(function(s){
+    s.addEventListener('change', function(){
+      syncCities();
+      if (s === sels[0] && plan) {
+        if (s.value) params.set('city', slug(s.value)); else params.delete('city');
+        saveUrl();
+      }
+    });
+  });
+  function saveUrl(){ if (window.history && history.replaceState) { try { history.replaceState(null, '', '?' + params.toString()); } catch (e) {} } }
+  function setCount(n, isCustom){
+    count = n; custom = !!isCustom;
+    $('marketWait').hidden = !!(n || custom);
+    $('cityBox').hidden = !n;
+    $('cityGrid').className = n === 3 ? 'citygrid three' : n > 1 ? 'citygrid' : 'citygrid one';
+    sels.forEach(function(s, i){
+      var on = i < n;
+      s.parentNode.hidden = !on;
+      s.disabled = !on;
+      s.required = on;
+      s.parentNode.querySelector('label').textContent = n > 1 ? 'City ' + (i + 1) : 'Choose one city';
+    });
+    $('multiBox').hidden = !custom;
+    $('multiText').disabled = !custom;
+    $('multiText').required = custom;
+    $('marketLegend').textContent = n > 1 ? '1. Your ' + n + ' cities' : n === 1 ? '1. Your city' : '1. Your coverage';
+    $('quoteHelp').hidden = !plan;
+    if (n) syncCities();
+    setStatus('');
+  }
+  function setPlan(key){
+    planKey = key; plan = PLANS[key];
+    $('planName').textContent = plan.name;
+    $('planDetail').textContent = plan.detail;
+    $('billingName').textContent = plan.name + ' billing';
+    $('billingTerms').textContent = plan.terms;
+    $('billing').hidden = false;
+    $('planBanner').setAttribute('data-checkout', plan.checkout);
+    form.setAttribute('data-checkout', plan.checkout);
+    each(document.querySelectorAll('input[name="planswitch"]'), function(r){ r.checked = r.value === key; });
+    $('pageLead').textContent = 'Choose your ' + (plan.n > 1 ? plan.n + ' cities' : 'city') + ', building types, and services. Then continue to secure checkout.';
+    $('redirectBox').hidden = true;
+    setCount(plan.n);
+    params.set('plan', key);
+    saveUrl();
+  }
+
+  if (plan) {
+    $('stepPill').hidden = false; document.body.classList.add('checkout-mode');
+    $('kickerRow').hidden = true;
+    $('planBanner').hidden = false;
+    $('legacyNote').hidden = !legacy;
+    $('pageTitle').textContent = 'Set up your lead preferences';
+    $('emailHint').textContent = '(prefilled at checkout)';
+    submitLabel = 'Continue to Checkout \u2192';
+    submitBtn.textContent = submitLabel;
+    $('submitNote').innerHTML = 'Step 2 of 2 is secure checkout with Stripe. Questions? Email <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a>.';
     document.title = 'Step 1 of 2: Set Up Your Preferences | Janitorial Radar';
+    $('planSelect').disabled = true;
+    each(document.querySelectorAll('input[name="planswitch"]'), function(r){
+      r.addEventListener('change', function(){ if (r.checked) { $('legacyNote').hidden = true; setPlan(r.value); } });
+    });
+    setPlan(planKey);
   } else {
-    document.getElementById('planField').hidden = false;
+    if (done) $('doneBox').hidden = false; else $('newBuyer').hidden = false;
+    $('planField').hidden = false;
+    var sync = function(){
+      var k = $('planSelect').value;
+      setCount(PLANS.hasOwnProperty(k) ? PLANS[k].n : 0, k === 'enterprise');
+    };
+    $('planSelect').addEventListener('change', sync);
+    sync();
   }
 
   function checked(name){
     return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function(i){ return i.value; });
   }
-  function val(id){ return document.getElementById(id).value.trim(); }
+  function val(id){ return $(id).value.trim(); }
   function setStatus(msg, err){ status.textContent = msg; status.className = err ? 'err' : ''; }
+  function market(){ return custom ? val('multiText') : active().map(function(s){ return s.value; }).filter(Boolean).join('; '); }
 
   function collect(){
-    var company = val('company'), email = val('email');
-    var cities = checked('city'), buildings = checked('building'), services = checked('service'), accounts = checked('account');
-    var problems = [];
-    if (!company) problems.push('your company name');
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) problems.push('a valid primary contact email');
-    if (!cities.length) problems.push('at least one city or state');
-    if (!buildings.length) problems.push('at least one building type');
-    if (!services.length) problems.push('at least one service');
-    if (problems.length){ setStatus('Please add ' + problems.join(', ') + '.', true); return null; }
-    var planLabel = plan ? plan.name : (val('planSelect') || 'Not specified');
+    var company = val('company'), email = val('email'), target = market();
+    var buildings = checked('building'), services = checked('service'), accounts = checked('account');
+    var team = val('team').split(/[,;\s]+/).filter(Boolean);
+    var problems = [], first = null;
+    function need(msg, el){ problems.push(msg); if (!first) first = el; }
+    if (!plan && !val('planSelect')) need('your plan', $('planSelect'));
+    var chosen = {};
+    active().forEach(function(s, i){
+      if (!s.value) need(count > 1 ? 'City ' + (i + 1) : 'your city', s);
+      else if (chosen[s.value]) need('a different city for City ' + (i + 1) + ' (' + count + ' distinct cities required)', s);
+      chosen[s.value] = true;
+    });
+    if (custom && !target) need('your coverage', $('multiText'));
+    if (!company) need('your company name', $('company'));
+    if (!EMAIL_RE.test(email)) need('a valid primary contact email', $('email'));
+    if (team.some(function(t){ return !EMAIL_RE.test(t); })) need('valid team emails separated by commas', $('team'));
+    if (!buildings.length) need('at least one building type', form.querySelector('input[name="building"]'));
+    if (!services.length) need('at least one service', form.querySelector('input[name="service"]'));
+    if (problems.length){
+      setStatus('Please add ' + problems.join(', ') + '.', true);
+      first.focus({ preventScroll: true });
+      first.scrollIntoView({ block: 'center' });
+      return null;
+    }
+    var sel = $('planSelect');
+    var planLabel = plan ? plan.name : sel.options[sel.selectedIndex].text;
     return {
       company: company,
       email: email,
@@ -316,8 +469,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
         'Plan': planLabel,
         'Company name': company,
         'Primary contact email': email,
-        'Additional team emails': val('team') || 'None',
-        'Target city or state': cities.join(', '),
+        'Additional team emails': team.join(', ') || 'None',
+        'Target cities': target,
         'Building types': buildings.join(', '),
         'Services offered': services.join(', '),
         'Account size and bid type': accounts.join(', ') || 'Not specified',
@@ -343,38 +496,43 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
     }).catch(function(err){ if (timer) clearTimeout(timer); throw err; });
   }
 
+  function reset(){ submitBtn.disabled = false; submitBtn.textContent = submitLabel; }
+  window.addEventListener('pageshow', function(e){ if (e.persisted) { reset(); $('redirectBox').hidden = true; } });
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    if (submitBtn.disabled) return;
     var data = collect();
     if (!data) return;
     if (val('honey')) return;
-    var label = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Saving...';
     setStatus('');
-    document.getElementById('savedBox').hidden = true;
+    $('savedBox').hidden = true;
 
     if (plan) {
       var url = plan.checkout + '&prefilled_email=' + encodeURIComponent(data.email);
-      var box = document.getElementById('redirectBox');
-      var link = document.getElementById('manualLink');
-      link.href = url;
-      send(data.payload).catch(function(){ return false; }).then(function(){
-        box.hidden = false;
+      $('manualLink').href = url;
+      send(data.payload).then(function(){
+        $('redirectBox').hidden = false;
         submitBtn.textContent = 'Redirecting...';
         setTimeout(function(){ window.location.href = url; }, 900);
+      }).catch(function(){
+        reset();
+        submitBtn.textContent = 'Try Again \u2192';
+        status.innerHTML = 'We could not save your preferences. Please try again, or <a id="skipLink">continue to checkout anyway</a> and email your preferences to <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a>.';
+        $('skipLink').href = url;
+        status.className = 'err';
       });
       return;
     }
 
     send(data.payload).then(function(){
-      submitBtn.disabled = false;
-      submitBtn.textContent = label;
-      document.getElementById('savedBox').hidden = false;
+      reset();
+      $('savedBox').hidden = false;
       setStatus('');
     }).catch(function(){
-      submitBtn.disabled = false;
-      submitBtn.textContent = label;
+      reset();
       status.innerHTML = 'Sorry, that did not go through. Please email us at <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a> and we will take care of it.';
       status.className = 'err';
     });

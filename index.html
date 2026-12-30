@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Janitorial Radar | Commercial cleaning opportunities, every week</title>
-<meta name="description" content="Expiring contracts, government RFPs, new buildings, ownership changes, and tenant build-outs, vetted and delivered to your commercial cleaning team every week. First month free.">
+<meta name="description" content="Expiring contracts, government RFPs, new buildings, ownership changes, and tenant build-outs, vetted and delivered to your commercial cleaning team every week. Live in 9 cities across Texas, Florida, Washington, and Colorado. First month free on Single City.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -270,6 +270,100 @@
     .modal{padding:28px 20px 22px;border-radius:18px;margin:auto 0}
     .modal h2{font-size:21px}
   }
+
+  /* ---------- State breakdown ---------- */
+  .hero-band.hero-main{overflow:visible;z-index:3}
+  .hero-band.hero-main::before{background-size:100% 100%}
+  .hero{padding:56px 0 80px}
+  h1{font-size:50px;margin:18px 0 16px}
+  .sub{margin-bottom:24px}
+  .hero-grid>div{min-width:0}
+  .coverage{position:relative;margin-top:26px;padding:16px;background:rgba(255,255,255,.72);border:1px solid rgba(15,37,55,.09);border-radius:18px;box-shadow:0 1px 2px rgba(15,37,55,.04),0 14px 30px -22px rgba(15,37,55,.3)}
+  .cov-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin:0 2px 12px;font-size:14.5px}
+  .cov-head span{font-size:13px;color:var(--body)}
+  .hint-tap{display:none}
+  @media (hover:none){.hint-tap{display:inline}.hint-hover{display:none}}
+  .cov-states{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cov-state{position:relative}
+  .cov-btn{appearance:none;width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 12px;font:inherit;font-size:14.5px;color:var(--navy-2);background:#fff;border:1px solid var(--line);border-radius:12px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+  .cov-btn b{color:var(--navy);font-weight:600}
+  .cov-btn svg{width:12px;height:12px;flex:none;transition:transform .15s}
+  .cov-btn[aria-expanded="true"]{border-color:var(--green);background:var(--green-soft)}
+  .cov-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .cov-btn:focus-visible,.cov-city:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .cov-pop{position:absolute;top:100%;left:0;z-index:20;width:280px;padding-top:8px}
+  .cov-state:nth-child(even) .cov-pop{left:auto;right:0}
+  .cov-pop-in{background:#fff;border:1px solid rgba(15,37,55,.12);border-radius:14px;padding:14px;box-shadow:0 2px 4px rgba(15,37,55,.06),0 20px 40px -16px rgba(15,37,55,.35)}
+  .cov-pop-title{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-dark);margin-bottom:10px}
+  .cov-pop ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .cov-city{appearance:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 12px;font:inherit;font-size:14.5px;font-weight:600;color:var(--navy);background:var(--linen);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+  .cov-city:hover{background:var(--green-soft);border-color:var(--green-line)}
+  .cov-more{margin:10px 0 0;font-size:14px;color:var(--navy-2)}
+  .cov-tip{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+  .tabs{display:flex;flex-wrap:wrap;justify-content:center;border-radius:20px;gap:2px}
+  .tab{padding:7px 13px;font-size:14px}
+  .sample-label{font-size:13px;font-weight:600;color:var(--body);margin:0 0 -6px;text-align:center}
+  .sample-note{margin:4px 2px 0;font-size:13.5px;color:var(--body);text-align:center}
+  .sample-note button.linkbtn{color:var(--green-dark);padding:8px 0}
+  .hero-pricing{display:none;font-weight:600;font-size:15.5px;color:var(--navy-2);padding:10px 4px;text-align:center}
+  .plan .states{list-style:none;margin:6px 0 0;gap:4px}
+  .plan .states li{display:block;font-size:14px;color:var(--body)}
+  .plan .states b{color:var(--navy);font-weight:600}
+  .plan .btn{font-family:inherit}
+  .enterprise-banner button.btn{font-family:inherit;font-size:16.5px;cursor:pointer}
+  .bar button.linkbtn{min-height:40px}
+  #modalFields{display:grid;gap:14px}
+  .modal-close{width:40px;height:40px;top:12px;right:12px}
+  details a{color:var(--green-dark);font-weight:600}
+  .coverage{margin:0 0 44px;padding:10px 12px 10px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .cov-head{flex-direction:column;margin:0;gap:0;line-height:1.35}
+  .cov-states{flex:1;grid-template-columns:repeat(4,auto)}
+  .cov-btn{white-space:nowrap}
+  .cov-state:nth-child(n) .cov-pop{left:0;right:auto}
+  .cov-state:nth-child(n+3) .cov-pop{left:auto;right:0}
+  .hero{padding:24px 0 80px}
+  .hero-grid{align-items:center}
+  @media (max-width:1100px){.coverage{display:block;padding:14px}.cov-head{flex-direction:row;margin:0 2px 10px}.cov-btn{white-space:normal}}
+  @media (max-width:900px){.hero{padding:20px 0 64px}.cov-states{grid-template-columns:repeat(2,minmax(0,1fr))}.cov-state:nth-child(3) .cov-pop{left:0;right:auto}h1{font-size:42px}.hero-pricing{display:inline-block}.hero-grid{gap:44px}}
+  @media (max-width:560px){
+    .hero{padding:16px 0 56px}
+    h1{font-size:34px}
+    .cta-row{flex-direction:column;align-items:stretch;gap:4px}
+    .trust{margin-top:8px;gap:6px 14px}
+    .trust i{display:none}
+    .coverage{padding:10px 12px;margin:0 0 24px;border-radius:16px}
+    .cov-head{margin-bottom:8px;font-size:14px}
+    .cov-state{position:static}
+    .cov-pop,.cov-state:nth-child(n) .cov-pop{left:0;right:0;width:auto;transform:none}
+    .cov-btn{font-size:14px;padding:6px 10px;line-height:1.25}
+    .cov-sep{display:none}
+    .cov-n{display:block;font-size:12.5px;color:var(--body)}
+    .cov-city{min-height:40px}
+    .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .tab{padding:9px 2px;font-size:13.5px;white-space:nowrap}
+    .foot-links{gap:4px 18px}
+    .foot-links a{padding:8px 0}
+    .modal{max-height:calc(100dvh - 24px)}
+  }
+  @media (max-width:370px){.brand{font-size:16px;gap:8px}.navlinks .btn-sm{padding:0 10px;font-size:13.5px}}
+  .lp-copy p.lp-free{margin:16px 0 0;font-size:15px}
+  .lp-free button.linkbtn{color:var(--green-dark);min-height:40px}
+  .hero-free{margin:10px 0 0;font-size:15px;color:var(--body)}
+  .hero-free button{appearance:none;border:0;background:none;padding:6px 0;min-height:40px;font:inherit;font-weight:600;color:var(--green-dark);cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:rgba(4,120,87,.35);text-underline-offset:4px}
+  .hero-free button:hover{text-decoration-color:currentColor}
+  .hero-free button:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+  .hero-more{margin:0}.hero-more{text-align:center}@media (min-width:901px){.hero-more{display:none}}.hero-more + .trust{margin-top:8px}
+  .plan-top{flex-wrap:wrap}
+  .plan .note{line-height:1.45}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 18px;background:#fff;border:1px solid #D5DEE8;border-radius:999px}
+  .seg button{appearance:none;border:0;background:transparent;border-radius:999px;min-height:40px;padding:6px 10px;font:inherit;font-size:14.5px;font-weight:600;color:var(--navy-2);cursor:pointer;transition:background .18s,color .18s}
+  .seg button:hover{background:#EEF2F6}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  .seg button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .eb-list{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,auto));justify-content:start;gap:8px 28px}
+  .eb-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--navy-2)}
+  @media (min-width:901px) and (max-width:1100px){.plan{padding:28px 20px 24px}.price .now{font-size:40px}.plan .btn{padding:0 12px;font-size:15px}}
+  @media (max-width:560px){.hero-free{margin:6px 0 0;text-align:center}.hero-free button{text-align:center}.eb-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -280,22 +374,75 @@
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="btn btn-sm btn-green" href="preferences.html?plan=single-city">Start Free Month</a>
+      <a class="btn btn-sm btn-green" href="preferences.html?plan=single">Start Free Month</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero-band">
+  <section class="hero-band hero-main">
    <div class="hero">
+    <div class="wrap">
+        <div class="coverage" id="coverage" role="group" aria-labelledby="covTitle">
+          <div class="cov-head"><b id="covTitle">Now live in 9 cities across 4 states</b><span><span class="hint-hover">Hover over a state to see its cities</span><span class="hint-tap">Tap a state to see its cities</span></span></div>
+          <div class="cov-states">
+            <div class="cov-state" data-state="tx">
+              <button type="button" class="cov-btn" aria-expanded="false" aria-controls="cov-tx"><span><b>Texas</b><span class="cov-sep"> · </span><span class="cov-n">4 cities</span></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+              <div class="cov-pop" id="cov-tx" hidden>
+                <div class="cov-pop-in">
+                  <div class="cov-pop-title">Texas: live cities</div>
+                  <ul><li><button type="button" class="cov-city" data-city="austin"><span class="dot"></span>Austin</button></li><li><button type="button" class="cov-city" data-city="dallas"><span class="dot"></span>Dallas</button></li><li><button type="button" class="cov-city" data-city="houston"><span class="dot"></span>Houston</button></li><li><button type="button" class="cov-city" data-city="san-antonio"><span class="dot"></span>San Antonio</button></li></ul>
+                  
+                  <p class="cov-tip">Select a city to see its sample digest.</p>
+                </div>
+              </div>
+            </div>
+            <div class="cov-state" data-state="fl">
+              <button type="button" class="cov-btn" aria-expanded="false" aria-controls="cov-fl"><span><b>Florida</b><span class="cov-sep"> · </span><span class="cov-n">3 cities</span></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+              <div class="cov-pop" id="cov-fl" hidden>
+                <div class="cov-pop-in">
+                  <div class="cov-pop-title">Florida: live cities</div>
+                  <ul><li><button type="button" class="cov-city" data-city="miami"><span class="dot"></span>Miami</button></li><li><button type="button" class="cov-city" data-city="orlando"><span class="dot"></span>Orlando</button></li><li><button type="button" class="cov-city" data-city="tampa"><span class="dot"></span>Tampa</button></li></ul>
+                  
+                  <p class="cov-tip">Select a city to see its sample digest.</p>
+                </div>
+              </div>
+            </div>
+            <div class="cov-state" data-state="wa">
+              <button type="button" class="cov-btn" aria-expanded="false" aria-controls="cov-wa"><span><b>Washington</b><span class="cov-sep"> · </span><span class="cov-n">1 city</span></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+              <div class="cov-pop" id="cov-wa" hidden>
+                <div class="cov-pop-in">
+                  <div class="cov-pop-title">Washington: live city</div>
+                  <ul><li><button type="button" class="cov-city" data-city="seattle"><span class="dot"></span>Seattle</button></li></ul>
+                  <p class="cov-more">More cities expanding</p>
+                  <p class="cov-tip">Select a city to see its sample digest.</p>
+                </div>
+              </div>
+            </div>
+            <div class="cov-state" data-state="co">
+              <button type="button" class="cov-btn" aria-expanded="false" aria-controls="cov-co"><span><b>Colorado</b><span class="cov-sep"> · </span><span class="cov-n">1 city</span></span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+              <div class="cov-pop" id="cov-co" hidden>
+                <div class="cov-pop-in">
+                  <div class="cov-pop-title">Colorado: live city</div>
+                  <ul><li><button type="button" class="cov-city" data-city="denver"><span class="dot"></span>Denver</button></li></ul>
+                  <p class="cov-more">More cities expanding</p>
+                  <p class="cov-tip">Select a city to see its sample digest.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow"><span class="dot"></span>Weekly leads for commercial cleaning companies</span>
         <h1>Get on commercial cleaning walkthroughs before your competitors know they exist.</h1>
         <p class="sub">Expiring contracts, government RFPs, new buildings, ownership changes, and tenant build-outs. Vetted and delivered to your team every week.</p>
         <div class="cta-row">
-          <a class="btn btn-lg btn-green" href="preferences.html?plan=single-city">Start Your Free Month</a>
+          <a class="btn btn-lg btn-green" href="preferences.html?plan=single">Start Your Free Month</a>
         </div>
+        <p class="hero-free"><button type="button" id="heroFree" data-modal="recap">Or get 1 free real lead (no card required)</button></p>
+        <p class="hero-more"><a class="hero-pricing" href="#pricing">See all plans and pricing</a></p>
         <p class="trust">
           <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5 6.5 12 13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day free trial</span><i>·</i>
           <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5 6.5 12 13 4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Whole team included</span><i>·</i>
@@ -304,12 +451,17 @@
       </div>
 
       <div class="digest-wrap">
-        <div class="tabs" role="tablist" aria-label="Choose a city">
-          <button class="tab" role="tab" id="tab-austin" aria-controls="panel-austin" aria-selected="true">Austin</button>
-          <button class="tab" role="tab" id="tab-seattle" aria-controls="panel-seattle" aria-selected="false">Seattle</button>
-          <button class="tab" role="tab" id="tab-denver" aria-controls="panel-denver" aria-selected="false">Denver</button>
-          <button class="tab" role="tab" id="tab-miami" aria-controls="panel-miami" aria-selected="false">Miami</button>
-          <button class="tab" role="tab" id="tab-orlando" aria-controls="panel-orlando" aria-selected="false">Orlando</button>
+        <p class="sample-label">Sample digests for all 9 cities</p>
+        <div class="tabs" role="tablist" aria-label="Choose a sample city">
+          <button type="button" class="tab" role="tab" id="tab-austin" aria-controls="panel-austin" aria-selected="true" tabindex="0">Austin</button>
+          <button type="button" class="tab" role="tab" id="tab-dallas" aria-controls="panel-dallas" aria-selected="false" tabindex="-1">Dallas</button>
+          <button type="button" class="tab" role="tab" id="tab-houston" aria-controls="panel-houston" aria-selected="false" tabindex="-1">Houston</button>
+          <button type="button" class="tab" role="tab" id="tab-san-antonio" aria-controls="panel-san-antonio" aria-selected="false" tabindex="-1">San Antonio</button>
+          <button type="button" class="tab" role="tab" id="tab-miami" aria-controls="panel-miami" aria-selected="false" tabindex="-1">Miami</button>
+          <button type="button" class="tab" role="tab" id="tab-orlando" aria-controls="panel-orlando" aria-selected="false" tabindex="-1">Orlando</button>
+          <button type="button" class="tab" role="tab" id="tab-tampa" aria-controls="panel-tampa" aria-selected="false" tabindex="-1">Tampa</button>
+          <button type="button" class="tab" role="tab" id="tab-seattle" aria-controls="panel-seattle" aria-selected="false" tabindex="-1">Seattle</button>
+          <button type="button" class="tab" role="tab" id="tab-denver" aria-controls="panel-denver" aria-selected="false" tabindex="-1">Denver</button>
         </div>
         <div class="digest" aria-label="Sample weekly digest">
         <div class="panel" role="tabpanel" id="panel-austin" aria-labelledby="tab-austin">
@@ -346,7 +498,7 @@
           </div>
           <div class="lead">
             <div><h3>Haller Lake &amp; SPU Control Center</h3><p>Planned municipal janitorial service bids · City of Seattle</p></div>
-            <span class="tag purple">Gov RFP</span>
+            <span class="tag amber">Planned bid</span>
           </div>
           <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
         </div>
@@ -364,7 +516,7 @@
             <span class="tag">Tenant finish</span>
           </div>
           <div class="lead">
-            <div><h3>City of Denver Janitorial Contract</h3><p>Expiring municipal cleaning contract · Rebid window ahead (Mar 31)</p></div>
+            <div><h3>Denver Airport Janitorial Contract</h3><p>Landside facilities contract watch · Ends Mar 31, 2027</p></div>
             <span class="tag amber">Contract Rebid</span>
           </div>
           <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
@@ -407,8 +559,84 @@
           </div>
           <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
         </div>
+        <div class="panel" role="tabpanel" id="panel-dallas" aria-labelledby="tab-dallas" hidden>
+          <div class="digest-head">
+            <div class="digest-title">Weekly Digest · Dallas</div>
+            <div class="live"><span class="pulse"></span>Sample digest</div>
+          </div>
+          <div class="lead">
+            <div><h3>2001 W John Carpenter Fwy, Irving</h3><p>JPI office relocation, 64,000 sq ft · Build-out expected March 2027</p></div>
+            <span class="tag">Relocation</span>
+          </div>
+          <div class="lead">
+            <div><h3>2801 N Central Expy</h3><p>Care.com full-floor office remodel · Permit issued Dec 11</p></div>
+            <span class="tag">Remodel</span>
+          </div>
+          <div class="lead">
+            <div><h3>8210 Walnut Hill Ln</h3><p>Medical office renovation · Permit issued Dec 23</p></div>
+            <span class="tag blue">Medical</span>
+          </div>
+          <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
         </div>
-        <p style="margin:12px 2px 0;font-size:13px;color:#475569;text-align:right">Now live in 9 cities across Texas, Florida, Washington, and Colorado: Austin, Dallas, Houston, San Antonio, Miami, Orlando, Tampa, Seattle, and Denver. Sample digests above show 5 of them. Don&#39;t see your city yet? More cities coming soon. <button type="button" class="linkbtn" data-modal="city">Request your city →</button></p>
+        <div class="panel" role="tabpanel" id="panel-houston" aria-labelledby="tab-houston" hidden>
+          <div class="digest-head">
+            <div class="digest-title">Weekly Digest · Houston</div>
+            <div class="live"><span class="pulse"></span>Sample digest</div>
+          </div>
+          <div class="lead">
+            <div><h3>Houston Airports Janitorial RFP</h3><p>Pre-proposal meeting and site visit Jan 12 · Proposals due Mar 4, 2027</p></div>
+            <span class="tag purple">Gov RFP</span>
+          </div>
+          <div class="lead">
+            <div><h3>Harris County Public Health</h3><p>Janitorial contract on its final renewal · Term ends Jun 30, 2027</p></div>
+            <span class="tag amber">Contract Rebid</span>
+          </div>
+          <div class="lead">
+            <div><h3>12606 W Houston Center Blvd</h3><p>Alliance Clinical Network new lease, 5,024 sq ft · Reported Dec 26</p></div>
+            <span class="tag blue">Medical</span>
+          </div>
+          <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-san-antonio" aria-labelledby="tab-san-antonio" hidden>
+          <div class="digest-head">
+            <div class="digest-title">Weekly Digest · San Antonio</div>
+            <div class="live"><span class="pulse"></span>Sample digest</div>
+          </div>
+          <div class="lead">
+            <div><h3>South Texas VA Housekeeping</h3><p>Federal housekeeping contract nearing the end of its current period</p></div>
+            <span class="tag amber">Contract Rebid</span>
+          </div>
+          <div class="lead">
+            <div><h3>155 Concord Pl, 10th Floor</h3><p>Alera Group new office lease, 13,668 sq ft</p></div>
+            <span class="tag">New lease</span>
+          </div>
+          <div class="lead">
+            <div><h3>6707 W Hausman Rd</h3><p>Commercial finish-out, 2,100 sq ft · Recent permit</p></div>
+            <span class="tag">Finish-out</span>
+          </div>
+          <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-tampa" aria-labelledby="tab-tampa" hidden>
+          <div class="digest-head">
+            <div class="digest-title">Weekly Digest · Tampa</div>
+            <div class="live"><span class="pulse"></span>Sample digest</div>
+          </div>
+          <div class="lead">
+            <div><h3>17757 US 19 N, Clearwater</h3><p>KellyPartners+FRS office move, 7,840 sq ft · Move-in expected early Jan 2027</p></div>
+            <span class="tag">Relocation</span>
+          </div>
+          <div class="lead">
+            <div><h3>284 S Moon Ave, Brandon</h3><p>The Oncology Institute medical office renovation · Completed Dec 17</p></div>
+            <span class="tag blue">Medical</span>
+          </div>
+          <div class="lead">
+            <div><h3>8646 Elm Fair Blvd</h3><p>EMCOR / MSI interior office build · Completed Dec 23</p></div>
+            <span class="tag">Build-out</span>
+          </div>
+          <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
+        </div>
+        </div>
+        <p class="sample-note">Samples from all 9 live cities in Texas, Florida, Washington, and Colorado. Don&#39;t see your city? <button type="button" class="linkbtn" data-modal="city">Request your city →</button></p>
       </div>
     </div>
    </div>
@@ -419,36 +647,41 @@
       <div class="lp-copy">
         <span class="kicker">What you receive</span>
         <h2>What one full lead includes</h2>
-        <p>The city tabs above show the short digest view. Here is the full detail that comes with each lead in your inbox, using a real past Austin opportunity.</p>
+        <p>The city tabs above show the short digest view. Here is the full detail that comes with each lead in your inbox, using a real Denver opportunity we found in December 2026.</p>
         <p>Every lead tells you what changed and when, which services fit, the best contact to reach first, and a suggested opener, so your team can call before other cleaners know the job exists.</p>
         <div class="lp-volume">Typical weekly digest: 8 to 15 vetted commercial opportunities per city, filtered to your building types and services.</div>
+        <p class="lp-free">Want to see one for your city first? No credit card needed.<br><button type="button" class="linkbtn" data-modal="recap">Get 1 free lead →</button></p>
       </div>
       <div class="lp-card" aria-label="Sample of one full lead">
-        <div class="lp-head">
-          <b>1211 E 11th St, Unit 202 · Austin, TX</b>
-          <span class="tag blue">Medical</span>
+          <div class="lp-head">
+            <b>Cresset · 242 Milwaukee St, Denver, CO</b>
+            <span class="tag">Office move</span>
+          </div>
+          <dl class="lp-rows">
+            <div class="lp-row">
+              <dt>Property &amp; Trigger</dt>
+              <dd>Wealth management firm Cresset signed a lease to move to Milwaukee Place in Cherry Creek<small>Moving its Denver office out of 1144 15th St downtown. Reported by BusinessDen on Dec 15, 2026.</small></dd>
+            </div>
+            <div class="lp-row">
+              <dt>Size &amp; Timing</dt>
+              <dd>23,000 sq ft office · Move-in ahead in 2027<small>The new seven-story building is expected to open in 2027. Cresset has not announced an exact move-in date.</small></dd>
+            </div>
+            <div class="lp-row">
+              <dt>Fit &amp; Services</dt>
+              <dd>Office · Recurring Janitorial + Move-In Clean<small>Get in front of the tenant early, before cleaning for the new office is settled.</small></dd>
+            </div>
+            <div class="lp-row">
+              <dt>Best Contact to Reach First</dt>
+              <dd>Cresset Denver office (tenant), <span style="white-space:nowrap">(720) 605-XXXX</span> (full contact shown in subscriber digests)<small>Ask for the office manager or whoever handles facilities for the Denver office.</small></dd>
+            </div>
+            <div class="lp-row">
+              <dt>Outreach Angle + Checklist</dt>
+              <dd>&ldquo;Hi, I&#39;m calling about Cresset&#39;s move to Milwaukee Place. Could you connect me with your office manager or whoever handles facilities? We clean offices in Denver and would like to offer a walkthrough and quote before you move in.&rdquo;<small>Paired with the office walkthrough checklist included in your plan.</small></dd>
+            </div>
+          </dl>
+          <div class="lp-foot">Sample of a real lead, shown in the format subscribers receive. Contacts vary by lead: a named buyer on government RFPs and rebids, or the tenant, office or facilities manager, property manager, owner, or GC on private opportunities.</div>
         </div>
-        <dl class="lp-rows">
-          <div class="lp-row">
-            <dt>Property &amp; Trigger</dt>
-            <dd>Office suite converted to a medical office<small>Certificate of occupancy issued Dec 8, 2026</small></dd>
-          </div>
-          <div class="lp-row">
-            <dt>Fit &amp; Services</dt>
-            <dd>Medical Clinic · Routine Janitorial + Deep Sanitation<small>Right timing for recurring nightly medical and office cleaning plus deep sanitation as the practice moves in</small></dd>
-          </div>
-          <div class="lp-row">
-            <dt>Best Contact to Reach First</dt>
-            <dd>General contractor on the permit: Capital TI Group Inc, (512) 762-•••• (full contact shown in subscriber digests)<small>No facilities manager was listed for this suite, so start with the GC or building office and ask for the facilities or property manager.</small></dd>
-          </div>
-          <div class="lp-row">
-            <dt>Outreach Angle + Checklist</dt>
-            <dd>&ldquo;I saw the suite at 1211 E 11th St was converted to a medical office. Who is handling cleaning there, and could we set up a short walkthrough before you open?&rdquo;<small>Paired with the medical walkthrough checklist included in your plan.</small></dd>
-          </div>
-        </dl>
-        <div class="lp-foot">Sample of a past lead, shown in the format subscribers receive. Contacts vary by lead: a named buyer on government RFPs and rebids, or the GC, property manager, or owner on early build-outs.</div>
       </div>
-    </div>
   </section>
 
   <section class="block how" id="how">
@@ -456,7 +689,7 @@
       <div class="sec-head">
         <span class="kicker">How it works</span>
         <h2>Built to get you on the walkthrough first</h2>
-        <p>Pick your city, building types, and services once. We handle the digging from there.</p>
+        <p>Pick your cities, building types, and services once. We handle the digging from there.</p>
       </div>
       <div class="steps">
         <div class="step">
@@ -471,7 +704,7 @@
             </svg>
           </div>
           <h3>Tell us what you clean</h3>
-          <p>Choose your city, building types (medical, office, retail, industrial, and more), and services (routine janitorial, floor care, windows, deep sanitation, post-construction). We filter out residential noise and bad fits automatically.</p>
+          <p>Choose from 9 cities in 4 states, then your building types (medical, office, retail, industrial, and more), and services (routine janitorial, floor care, windows, deep sanitation, post-construction). We filter out residential noise and bad fits automatically.</p>
         </div>
         <div class="step">
           <span class="stepno">02</span>
@@ -504,53 +737,60 @@
       <div class="sec-head">
         <span class="kicker">Pricing</span>
         <h2>Simple, transparent pricing</h2>
-        <p>One plan per company. Your whole team is included.</p>
+        <p>Cover one city, or mix and match 3 or 5. Your whole team is included.</p>
       </div>
       <div class="plans">
         <div class="plan featured">
-          <div class="plan-top"><span class="plan-name">Single City</span><span class="pill">Most popular</span></div>
+          <div class="plan-top"><span class="plan-name">Single City</span><span class="pill">Free trial</span></div>
           <div class="price"><span class="was">$199</span><span class="now">$99</span><span class="per">/ month</span></div>
-          <p class="note">30-Day Free Trial · Locked 12 Months</p>
+          <p class="note">30-day free trial<br>$99/mo for 12 months, then $199/mo</p>
           <ul>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Weekly digest for one city and surrounding area: Austin, Dallas, Houston, San Antonio, Miami, Orlando, Tampa, Seattle, or Denver</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Introductory pricing available for early subscribers</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included, no per-seat fees</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Outreach scripts and walkthrough checklists</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Weekly digest for 1 city and its surrounding area</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Whole team included, no per-seat fees</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Filtered to your building types and services</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Outreach scripts and walkthrough checklists</span></li>
           </ul>
-          <a class="btn btn-lg btn-green" href="preferences.html?plan=single-city">Start Your Free Month</a>
+          <a class="btn btn-lg btn-green" href="preferences.html?plan=single">Start Your Free Month</a>
         </div>
         <div class="plan soft">
           <div class="plan-top"><span class="plan-name">Single City Pro</span><span class="pill">Same-day alerts</span></div>
           <div class="price"><span class="was">$249</span><span class="now">$149</span><span class="per">/ month</span></div>
-          <p class="note">Same-Day Alerts · Locked 12 Months · Billed from signup</p>
+          <p class="note">Billed from signup<br>$149/mo for 12 months, then $249/mo</p>
           <ul>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Same-day alerts sent the day new opportunities hit, plus a weekly rollup</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Introductory pricing available for early subscribers</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included, no per-seat fees</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Outreach scripts and walkthrough checklists</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Same-day alerts + weekly digest for 1 city and its surrounding area</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Whole team included, no per-seat fees</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Filtered to your building types and services</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Outreach scripts and walkthrough checklists</span></li>
           </ul>
           <a class="btn btn-lg btn-green" href="preferences.html?plan=pro">Get Same-Day Alerts</a>
         </div>
-        <div class="plan soft">
-          <div class="plan-top"><span class="plan-name">Statewide</span><span class="pill slate">Regional firms</span></div>
-          <div class="price"><span class="was">$499</span><span class="now">$299</span><span class="per">/ month</span></div>
-          <p class="note">Locked 12 Months · Billed from signup</p>
+        <div class="plan soft" id="multiCard">
+          <div class="plan-top"><span class="plan-name">Multi-City Pro</span><span class="pill">Same-day alerts</span></div>
+          <div class="price" aria-live="polite"><span class="was">$399</span><span class="now">$249</span><span class="per">/ month</span></div>
+          <p class="note">Billed from signup<br><span id="mcNote">$249/mo for 12 months, then $399/mo</span></p>
+          <div class="seg" role="group" aria-label="Number of cities"><button type="button" data-mc="3" aria-pressed="true">3 Cities</button><button type="button" data-mc="5" aria-pressed="false">5 Cities</button></div>
           <ul>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>All active cities in one state: Texas (4 cities: Austin, Dallas, Houston, San Antonio) or Florida (3 cities: Miami, Orlando, Tampa). Washington (Seattle) and Colorado (Denver) are active states with more cities expanding. Plus priority rollout as new cities launch</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals</li>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Outreach scripts and walkthrough checklists</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Mix and match any <span class="mc-n">3</span> live cities across TX, FL, WA, and CO</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Same-day alerts + weekly digest for every city you pick</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Whole team included, no per-seat fees</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Filtered to your building types and services</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Outreach scripts and walkthrough checklists</span></li>
           </ul>
-          <a class="btn btn-lg btn-slate" href="preferences.html?plan=statewide">Get Statewide</a>
+          <a class="btn btn-lg btn-green" id="mcCta" href="preferences.html?plan=multi-3">Get 3 Cities</a>
         </div>
       </div>
       <div class="enterprise-banner">
         <div>
           <span class="eb-tag">Custom Coverage</span>
-          <h3>Multi-State / Enterprise</h3>
-          <p>Coverage across multiple states or custom cities, with your whole team included across every branch and dedicated onboarding.</p>
+          <h3>Enterprise / 6+ Cities</h3>
+          <p>A custom plan for larger teams, with everyone at your company included.</p>
+          <ul class="eb-list">
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>6+ cities or custom coverage</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Branch-by-branch email routing</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Weekly CSV export for your CRM</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Invoice/annual billing</span></li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>1-business-day quote reply</span></li>
+          </ul>
         </div>
         <button type="button" class="btn btn-lg btn-slate" data-modal="quote">Request Custom Quote</button>
       </div>
@@ -584,7 +824,19 @@
         </details>
         <details open>
           <summary>How does the 30-day free trial work?</summary>
-          <p>Single City starts with 30 days free, then $99/mo at the introductory rate, locked for 12 months (standard rate $199/mo afterward). Cancel anytime before the trial ends and you won't be charged. 1-click self-serve cancel anytime, no phone call required.</p>
+          <p>Single City starts with 30 days free, then $99/mo at the introductory rate, locked for 12 months (standard rate $199/mo afterward). Cancel anytime before the trial ends and you won't be charged. Cancel anytime online through <a href="https://billing.stripe.com/p/login/aFafZigpre6Y0bG47w2wU00" target="_blank" rel="noopener noreferrer">Manage Subscription</a>, no phone call required.</p>
+        </details>
+        <details>
+          <summary>Which cities do you cover?</summary>
+          <p>We cover 9 cities in 4 states. Texas: Austin, Dallas, Houston, and San Antonio. Florida: Miami, Orlando, and Tampa. Washington: Seattle. Colorado: Denver. Each city includes its surrounding area. More cities are expanding.</p>
+        </details>
+        <details>
+          <summary>Do Single City Pro and Multi-City Pro include a free trial?</summary>
+          <p>No. Both are billed from signup. Introductory rates are locked for 12 months: Single City Pro is $149/mo (then $249/mo), Multi-City Pro for 3 cities is $249/mo (then $399/mo), and Multi-City Pro for 5 cities is $349/mo (then $549/mo). You can cancel anytime, and access continues through the end of the month you paid for.</p>
+        </details>
+        <details>
+          <summary>Can I combine cities in different states?</summary>
+          <p>Yes. Multi-City Pro lets you mix and match any 3 or 5 of our live cities across Texas, Florida, Washington, and Colorado, for example Dallas, Houston, and Miami. For 6 or more cities or custom coverage, request an Enterprise quote. We reply within 1 business day.</p>
         </details>
       </div>
     </div>
@@ -611,7 +863,7 @@
 <footer>
   <div class="wrap foot">
     <div>Janitorial Radar · 605 West 9th Street #1309, Austin, TX 78701 · <a href="mailto:support@janitorialradar.com">support@janitorialradar.com</a> · <a href="mailto:hello@janitorialradar.com">hello@janitorialradar.com</a></div>
-    <div class="foot-links"><a href="preferences.html">Preferences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="https://billing.stripe.com/p/login/aFafZigpre6Y0bG47w2wU00" target="_blank" rel="noopener noreferrer">Manage Subscription</a></div>
+    <div class="foot-links"><a href="preferences.html">Update Preferences</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="https://billing.stripe.com/p/login/aFafZigpre6Y0bG47w2wU00" target="_blank" rel="noopener noreferrer">Manage Subscription</a></div>
   </div>
 </footer>
 
@@ -624,8 +876,44 @@
         t.setAttribute('aria-selected', on ? 'true' : 'false');
         t.tabIndex = on ? 0 : -1;
         document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-    }
+});
+remember(tab.id.replace('tab-', ''));
+}
+function syncLinks(){
+Array.prototype.forEach.call(document.querySelectorAll('a[href^="preferences.html?plan="]'), function(a){
+var base = a.getAttribute('href').split('&')[0];
+a.setAttribute('href', window.jrCity ? base + '&city=' + window.jrCity : base);
+});
+}
+function remember(slug){
+window.jrCity = slug;
+try { sessionStorage.setItem('jrCity', slug); } catch (e) {}
+syncLinks();
+}
+var MC = { '3': [399, 249], '5': [549, 349] };
+var mc = document.getElementById('multiCard');
+Array.prototype.forEach.call(mc.querySelectorAll('[data-mc]'), function(b){
+b.addEventListener('click', function(){
+var n = b.getAttribute('data-mc'), p = MC[n];
+Array.prototype.forEach.call(mc.querySelectorAll('[data-mc]'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+mc.querySelector('.was').textContent = '$' + p[0];
+mc.querySelector('.now').textContent = '$' + p[1];
+mc.querySelector('.mc-n').textContent = n;
+document.getElementById('mcNote').textContent = '$' + p[1] + '/mo for 12 months, then $' + p[0] + '/mo';
+var cta = document.getElementById('mcCta');
+cta.setAttribute('href', 'preferences.html?plan=multi-' + n);
+cta.textContent = 'Get ' + n + ' Cities';
+syncLinks();
+});
+});
+try { var saved = sessionStorage.getItem('jrCity'); var st = saved && document.getElementById('tab-' + saved); if (st) select(st); } catch (e) {}
+    document.addEventListener('jr:city', function(e){
+      var t = document.getElementById('tab-' + e.detail);
+      if (!t) return;
+      select(t);
+      var r = t.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight - 200) document.querySelector('.digest-wrap').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     tabs.forEach(function(t, i){
       t.addEventListener('click', function(){ select(t); });
       t.addEventListener('keydown', function(e){
@@ -634,6 +922,64 @@
           select(n); n.focus(); e.preventDefault();
         }
       });
+    });
+  })();
+</script>
+
+<script>
+  (function(){
+    var root = document.getElementById('coverage');
+    var items = Array.prototype.slice.call(root.querySelectorAll('.cov-state'));
+    var openItem = null, pinned = false, timer = null, lastPointer = '';
+    function show(item, pin){
+      clearTimeout(timer);
+      openItem = item; pinned = !!(item && pin);
+      items.forEach(function(it){
+        var on = it === item;
+        it.querySelector('.cov-btn').setAttribute('aria-expanded', on ? 'true' : 'false');
+        it.querySelector('.cov-pop').hidden = !on;
+      });
+    }
+    root.addEventListener('pointerdown', function(e){ lastPointer = e.pointerType; });
+    root.addEventListener('keydown', function(){ lastPointer = ''; });
+    items.forEach(function(it){
+      var btn = it.querySelector('.cov-btn');
+      it.addEventListener('pointerenter', function(e){
+        if (e.pointerType !== 'mouse') return;
+        if (openItem === it) { clearTimeout(timer); return; }
+        show(it, false);
+      });
+      it.addEventListener('pointerleave', function(e){
+        if (e.pointerType !== 'mouse' || openItem !== it || pinned) return;
+        timer = setTimeout(function(){ if (openItem === it && !pinned) show(null); }, 180);
+      });
+      btn.addEventListener('focus', function(){
+        if (!lastPointer && btn.matches(':focus-visible')) show(it, false);
+      });
+      btn.addEventListener('click', function(){
+        if (openItem === it && pinned) show(null);
+        else show(it, true);
+      });
+      it.addEventListener('focusout', function(e){
+        if (openItem === it && e.relatedTarget && !it.contains(e.relatedTarget)) show(null);
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('.cov-city'), function(c){
+      c.addEventListener('click', function(){
+        show(null);
+        document.dispatchEvent(new CustomEvent('jr:city', { detail: c.getAttribute('data-city') }));
+      });
+    });
+    document.addEventListener('click', function(e){
+      lastPointer = '';
+      if (openItem && !openItem.contains(e.target)) show(null);
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && openItem) {
+        var b = openItem.querySelector('.cov-btn');
+        if (openItem.contains(document.activeElement)) b.focus();
+        show(null);
+      }
     });
   })();
 </script>
@@ -661,21 +1007,21 @@
         fields: [
           { name: 'Name', label: 'Name', type: 'text', required: true, autocomplete: 'name' },
           { name: 'Work Email', label: 'Work Email', type: 'email', required: true, autocomplete: 'email' },
-          { name: 'City / County', label: 'City / County', type: 'select', required: true, options: ['Austin', 'Dallas', 'Houston', 'San Antonio', 'Miami / Miami-Dade', 'Orlando', 'Tampa', 'Seattle', 'Denver', 'Statewide (Texas)', 'Statewide (Florida)', 'Statewide (Washington)', 'Statewide (Colorado)', 'Other'] },
-          { name: 'Other City / County', label: 'Which city or county?', type: 'text', required: false, placeholder: 'Fort Worth, TX', otherFor: 'City / County' },
+          { name: 'City / County', label: 'City', type: 'select', required: true, groups: [['Texas', ['Austin, TX', 'Dallas, TX', 'Houston, TX', 'San Antonio, TX']], ['Florida', ['Miami / Miami-Dade, FL', 'Orlando, FL', 'Tampa, FL']], ['Washington', ['Seattle, WA']], ['Colorado', ['Denver, CO']]], options: ['Other'] },
+          { name: 'Other City / County', label: 'Which city and state?', type: 'text', required: true, placeholder: 'Fort Worth, TX', otherFor: 'City / County' },
           { name: 'What You Clean', label: 'What do you clean?', type: 'text', required: false, placeholder: 'Medical clinics, nightly offices, floor care...' }
         ]
       },
       quote: {
         title: 'Request a custom quote',
-        sub: 'Tell us about your coverage needs and we will put together a custom quote.',
-        subject: 'Janitorial Radar - Multi-State / Enterprise Quote Request',
+        sub: 'Tell us which cities you need and how your team works. We reply within 1 business day.',
+        subject: 'Janitorial Radar - Enterprise / 6+ Cities Quote Request',
         submit: 'Request Custom Quote',
         fields: [
           { name: 'Name', label: 'Name', type: 'text', required: true, autocomplete: 'name' },
           { name: 'Work Email', label: 'Work Email', type: 'email', required: true, autocomplete: 'email' },
           { name: 'Company Name', label: 'Company Name', type: 'text', required: true, autocomplete: 'organization' },
-          { name: 'Target Cities / States & Notes', label: 'Target Cities / States &amp; Notes', type: 'textarea', required: true, placeholder: 'e.g. Texas and Florida, 3 branches' }
+          { name: 'Target Cities / States & Notes', label: 'Target Cities / States &amp; Notes', type: 'textarea', required: true, placeholder: 'e.g. 7 cities in Texas and Florida, separate emails for 3 branches, weekly CSV' }
         ]
       }
     };
@@ -689,6 +1035,8 @@
 
     function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
 
+    function optHtml(o){ var on = window.jrCity && o.split(/[,\/]/)[0].trim().toLowerCase().replace(/ /g, '-') === window.jrCity; return '<option value="' + esc(o) + '"' + (on ? ' selected' : '') + '>' + (o === 'Other' ? 'Other (my city is not listed)' : esc(o)) + '</option>'; }
+
     function fieldHtml(f, i){
       var id = 'mf-' + i;
       var req = f.required ? ' required' : '';
@@ -697,8 +1045,9 @@
       var ac = f.autocomplete ? ' autocomplete="' + f.autocomplete + '"' : '';
       var control;
       if (f.type === 'select') {
-        control = '<select id="' + id + '" data-name="' + esc(f.name) + '"' + req + '><option value="">Choose one</option>' +
-          f.options.map(function(o){ return '<option value="' + esc(o) + '">' + esc(o) + '</option>'; }).join('') + '</select>';
+        control = '<select id="' + id + '" data-name="' + esc(f.name) + '"' + req + '><option value="">Choose one city</option>' +
+          (f.groups || []).map(function(g){ return '<optgroup label="' + esc(g[0]) + '">' + g[1].map(optHtml).join('') + '</optgroup>'; }).join('') +
+          f.options.map(optHtml).join('') + '</select>';
       } else if (f.type === 'textarea') {
         control = '<textarea id="' + id + '" data-name="' + esc(f.name) + '"' + req + ph + '></textarea>';
       } else {
@@ -744,7 +1093,7 @@
         '<div class="msuccess">' +
         '<div class="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5 10 17.5 19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
         '<h2 id="modalTitle" tabindex="-1" style="outline:none">Got it!</h2>' +
-        '<p>We received your request and will follow up shortly.</p>' +
+        '<p>' + (current === FORMS.quote ? 'We received your quote request. We reply within 1 business day.' : 'We received your request and will follow up shortly.') + '</p>' +
         '<button type="button" class="btn btn-lg btn-green" id="modalDone">Done</button>' +
         '</div>';
       document.getElementById('modalDone').addEventListener('click', close);
@@ -765,12 +1114,13 @@
       controls.forEach(function(c){
         var wrap = c.closest('.mfield');
         var v = c.value.trim();
+        if (wrap && wrap.hidden) return;
         if (c.required && !v && !missing) missing = c;
         if (c.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) && !missing) missing = c;
         if (!(wrap && wrap.hidden)) payload[c.getAttribute('data-name')] = v;
       });
       if (missing) {
-        setStatus('Please fill in the required fields.');
+        setStatus(missing.type === 'email' && missing.value.trim() ? 'Please enter a valid email address.' : 'Please fill in the required fields.');
         missing.focus();
         return;
       }
@@ -801,6 +1151,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-modal]'), function(el){
       el.addEventListener('click', function(e){ e.preventDefault(); open(el.getAttribute('data-modal'), el); });
     });
+    if (window.location.hash === '#quote') open('quote');
     document.getElementById('modalClose').addEventListener('click', close);
     overlay.addEventListener('mousedown', function(e){ if (e.target === overlay) close(); });
     document.addEventListener('keydown', function(e){
