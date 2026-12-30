@@ -408,7 +408,7 @@
           <div class="digest-foot"><span>Vetted multi-signal leads</span><span>Outreach templates + walkthrough checklist included</span></div>
         </div>
         </div>
-        <p style="margin:12px 2px 0;font-size:13px;color:#475569;text-align:right">Don&#39;t see your city yet? More cities coming soon. <button type="button" class="linkbtn" data-modal="city">Request your city →</button></p>
+        <p style="margin:12px 2px 0;font-size:13px;color:#475569;text-align:right">Now live in 9 cities across Texas, Florida, Washington, and Colorado: Austin, Dallas, Houston, San Antonio, Miami, Orlando, Tampa, Seattle, and Denver. Sample digests above show 5 of them. Don&#39;t see your city yet? More cities coming soon. <button type="button" class="linkbtn" data-modal="city">Request your city →</button></p>
       </div>
     </div>
    </div>
@@ -512,7 +512,7 @@
           <div class="price"><span class="was">$199</span><span class="now">$99</span><span class="per">/ month</span></div>
           <p class="note">30-Day Free Trial · Locked 12 Months</p>
           <ul>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Weekly digest for one city and surrounding area: Austin, Seattle, Denver, Miami, or Orlando</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Weekly digest for one city and surrounding area: Austin, Dallas, Houston, San Antonio, Miami, Orlando, Tampa, Seattle, or Denver</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Introductory pricing available for early subscribers</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included, no per-seat fees</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals</li>
@@ -538,7 +538,7 @@
           <div class="price"><span class="was">$499</span><span class="now">$299</span><span class="per">/ month</span></div>
           <p class="note">Locked 12 Months · Billed from signup</p>
           <ul>
-            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>All active cities in one state, plus priority rollout as new cities launch</li>
+            <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>All active cities in one state: Texas (4 cities: Austin, Dallas, Houston, San Antonio) or Florida (3 cities: Miami, Orlando, Tampa). Washington (Seattle) and Colorado (Denver) are active states with more cities expanding. Plus priority rollout as new cities launch</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Whole team included</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Filtered to your target verticals</li>
             <li><span class="check"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2 4.8 8.5 9.5 3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Outreach scripts and walkthrough checklists</li>
@@ -649,7 +649,7 @@
         fields: [
           { name: 'Name', label: 'Name', type: 'text', required: true, autocomplete: 'name' },
           { name: 'Work Email', label: 'Work Email', type: 'email', required: true, autocomplete: 'email' },
-          { name: 'City / County & State', label: 'City / County &amp; State', type: 'text', required: true, placeholder: 'Dallas, TX' },
+          { name: 'City / County & State', label: 'City / County &amp; State', type: 'text', required: true, placeholder: 'Fort Worth, TX' },
           { name: 'Company Name', label: 'Company Name', type: 'text', required: false, autocomplete: 'organization' }
         ]
       },
@@ -661,8 +661,8 @@
         fields: [
           { name: 'Name', label: 'Name', type: 'text', required: true, autocomplete: 'name' },
           { name: 'Work Email', label: 'Work Email', type: 'email', required: true, autocomplete: 'email' },
-          { name: 'City / County', label: 'City / County', type: 'select', required: true, options: ['Austin', 'Seattle', 'Denver', 'Miami / Miami-Dade', 'Orlando', 'Other'] },
-          { name: 'Other City / County', label: 'Which city or county?', type: 'text', required: false, placeholder: 'Dallas, TX', otherFor: 'City / County' },
+          { name: 'City / County', label: 'City / County', type: 'select', required: true, options: ['Austin', 'Dallas', 'Houston', 'San Antonio', 'Miami / Miami-Dade', 'Orlando', 'Tampa', 'Seattle', 'Denver', 'Statewide (Texas)', 'Statewide (Florida)', 'Statewide (Washington)', 'Statewide (Colorado)', 'Other'] },
+          { name: 'Other City / County', label: 'Which city or county?', type: 'text', required: false, placeholder: 'Fort Worth, TX', otherFor: 'City / County' },
           { name: 'What You Clean', label: 'What do you clean?', type: 'text', required: false, placeholder: 'Medical clinics, nightly offices, floor care...' }
         ]
       },

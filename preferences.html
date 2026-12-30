@@ -164,14 +164,18 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
         <p class="note" style="margin:4px 0 0">Check every city on your plan. Statewide subscribers can check their state.</p>
         <div class="radios">
         <label><input type="checkbox" name="city" value="Austin, TX"> Austin, TX</label>
-        <label><input type="checkbox" name="city" value="Seattle, WA"> Seattle, WA</label>
-        <label><input type="checkbox" name="city" value="Denver, CO"> Denver, CO</label>
+        <label><input type="checkbox" name="city" value="Dallas, TX"> Dallas, TX</label>
+        <label><input type="checkbox" name="city" value="Houston, TX"> Houston, TX</label>
+        <label><input type="checkbox" name="city" value="San Antonio, TX"> San Antonio, TX</label>
         <label><input type="checkbox" name="city" value="Miami / Miami-Dade, FL"> Miami / Miami-Dade, FL</label>
         <label><input type="checkbox" name="city" value="Orlando, FL"> Orlando, FL</label>
-        <label><input type="checkbox" name="city" value="Statewide (Texas)"> Statewide (Texas)</label>
-        <label><input type="checkbox" name="city" value="Statewide (Florida)"> Statewide (Florida)</label>
-        <label><input type="checkbox" name="city" value="Statewide (Colorado)"> Statewide (Colorado)</label>
-        <label><input type="checkbox" name="city" value="Statewide (Washington)"> Statewide (Washington)</label>
+        <label><input type="checkbox" name="city" value="Tampa, FL"> Tampa, FL</label>
+        <label><input type="checkbox" name="city" value="Seattle, WA"> Seattle, WA</label>
+        <label><input type="checkbox" name="city" value="Denver, CO"> Denver, CO</label>
+        <label><input type="checkbox" name="city" value="Statewide (Texas)"> Statewide (Texas): Austin, Dallas, Houston, San Antonio</label>
+        <label><input type="checkbox" name="city" value="Statewide (Florida)"> Statewide (Florida): Miami, Orlando, Tampa</label>
+        <label><input type="checkbox" name="city" value="Statewide (Colorado)"> Statewide (Colorado): Denver, more cities expanding</label>
+        <label><input type="checkbox" name="city" value="Statewide (Washington)"> Statewide (Washington): Seattle, more cities expanding</label>
         <label><input type="checkbox" name="city" value="Other / Multi-State"> Other / Multi-State</label>
         </div>
       </fieldset>
@@ -255,7 +259,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--green-line);bord
   var PLANS = {
     'single-city': { name: 'Single City', detail: '$99/mo intro · 30-day free trial', checkout: 'https://buy.stripe.com/aFafZigpre6Y0bG47w2wU00?prefilled_promo_code=INTRO99' },
     'pro': { name: 'Single City Pro', detail: '$149/mo intro · Same-day alerts + weekly rollup', checkout: 'https://buy.stripe.com/bJeeVe4GJ9QI2jO6fE2wU02?prefilled_promo_code=INTROPRO' },
-    'statewide': { name: 'Statewide', detail: '$299/mo intro · All active cities in one state', checkout: 'https://buy.stripe.com/00wcN62yBbYQ4rW9rQ2wU01?prefilled_promo_code=INTROSTATE' }
+    'statewide': { name: 'Statewide', detail: '$299/mo intro · Texas (4 cities), Florida (3 cities), Washington, or Colorado', checkout: 'https://buy.stripe.com/00wcN62yBbYQ4rW9rQ2wU01?prefilled_promo_code=INTROSTATE' }
   };
   var params = new URLSearchParams(window.location.search);
   var planKey = (params.get('plan') || '').toLowerCase();
